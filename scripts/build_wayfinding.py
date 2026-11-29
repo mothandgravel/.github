@@ -56,7 +56,8 @@ def local(href, page):
 def current(href, page):
     route = '/' + page.relative_to(ROOT).as_posix()
     route = route.removesuffix('index.html')
-    return href.endswith('/') and (route == href or (href in ['/services/', '/specimens/', '/notes/'] and route.startswith(href)))
+    sections = ('/services/', '/specimens/', '/notes/', '/kajo/', '/live-bench/')
+    return href.endswith('/') and (route == href or (href in sections and route.startswith(href)))
 
 
 def link(item, page):
@@ -66,7 +67,7 @@ def link(item, page):
 
 
 def primary_nav(page, nav, layout=''):
-    items = [nav['services'], *nav['routes'][:2], nav['routes'][3]]
+    items = [nav['services'], *nav['routes'][:2], *nav['highlights'], nav['routes'][3]]
     return f'<nav class="collection-nav{layout}" aria-label="Primary" lang="en">{"".join(link(item, page) for item in items)}</nav>'
 
 
@@ -83,8 +84,7 @@ def header(page, nav):
         label = f'<span class="nav-sheet-index mono" aria-hidden="true">{i:02}</span><span class="nav-sheet-label">{escape(item["label"])}</span><span class="nav-sheet-hint">{escape(item["hint"])}</span>'
         routes.append(link(item, page).replace(escape(item['label']) + '</a>', label + '</a>'))
     shortcuts = ''.join(f'<a class="nav-shortcut" href="{local(x["href"], page)}"><strong>{escape(x["label"])} ↗</strong><span>{escape(x["hint"])}</span></a>' for x in nav['shortcuts'])
-    services = link(nav['services'], page)
-    studio = services + ''.join(link(x, page) for x in nav['studio'])
+    studio = ''.join(link(x, page) for x in [nav['services'], *nav['highlights'], *nav['studio']])
     return f'''<header class="site-header shared-header" id="top"><div class="header-inner shell">
 <a class="brand" href="{local('/', page)}" title="Moth &amp; Gravel home"><span class="brand-stamp" aria-hidden="true"><img src="{local('/assets/nav-mark.svg', page)}" width="44" height="44" alt=""></span><span class="brand-type">MOTH <span class="brand-amp">&amp;</span> GRAVEL<span class="brand-sub">INDEPENDENT WORKS</span></span></a>
 {primary_nav(page, nav)}
@@ -144,7 +144,7 @@ def build(check=False):
         stops.append((path, url.fragment, index, stop))
     assert [x['id'] for x in items] == [f'{i:03}' for i in range(len(items), 0, -1)]
     assert len(nav['routes']) == 4 and len(nav['shortcuts']) == 3
-    for item in [nav['services']] + nav['routes'] + nav['shortcuts'] + nav['studio'] + items + [c for x in items for c in x.get('children', [])]:
+    for item in [nav['services']] + nav['routes'] + nav['highlights'] + nav['shortcuts'] + nav['studio'] + items + [c for x in items for c in x.get('children', [])]:
         destination(item['href'])
     for item in items:
         if item.get('image'):
@@ -160,7 +160,8 @@ def build(check=False):
         else:
             text = slot(old, 'shared-header', header(page, nav), lambda s, b: re.sub(r'<header\b[^>]*class="site-header[^\"]*".*?</header>', lambda _: b, s, count=1, flags=re.S))
             assert '<!-- shared-header:start -->' in text, f'Missing masthead: {page}'
-            footer = '<nav class="shared-footer-nav shell" aria-label="Explore the studio">' + ''.join(link(x, page) for x in nav['routes']) + link({'label':'Example workbench','href':'/workbench/'}, page) + '</nav>'
+            footer_items = [*nav['routes'], *nav['highlights'], {'label':'Example workbench','href':'/workbench/'}]
+            footer = '<nav class="shared-footer-nav shell" aria-label="Explore the studio">' + ''.join(link(x, page) for x in footer_items) + '</nav>'
             text = slot(text, 'shared-footer', footer, lambda s, b: s.replace('</footer>', b + '\n</footer>'))
             assert '<!-- shared-footer:start -->' in text, f'Missing footer: {page}'
         text = slot(text, 'shared-business', footer_business('' if is_product else ' shell'),

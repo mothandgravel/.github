@@ -22,7 +22,7 @@ class Links(HTMLParser):
 class Wayfinding(unittest.TestCase):
     def test_all_pages_use_the_same_real_destinations(self):
         registry = json.loads((ROOT / 'assets/wayfinding.json').read_text())
-        expected = {x['href'] for group in ('routes', 'shortcuts', 'studio') for x in registry[group]}
+        expected = {x['href'] for group in ('routes', 'highlights', 'shortcuts', 'studio') for x in registry[group]}
         expected.add(registry['services']['href'])
         for page in studio_pages():
             text = page.read_text()
@@ -36,8 +36,8 @@ class Wayfinding(unittest.TestCase):
 
     def test_primary_order_and_business_footer_on_every_page(self):
         domain = 'https://mothandgravel.com'
-        destinations = ['/services/', '/specimens/', '/notes/', '/#contact']
-        labels = ['Services', 'Specimens', 'Field notes', 'Contact']
+        destinations = ['/services/', '/specimens/', '/notes/', '/kajo/', '/live-bench/', '/#contact']
+        labels = ['Services', 'Specimens', 'Field notes', 'Kajo Lab', 'Live Bench', 'Contact']
         details = [
             'Based in Finland. We work with teams here and abroad, with calls and documentation in English and Finnish.',
             'B2B invoicing through Kissamos Trade Goods (Y-tunnus 2929371-6). NDA ready.',
