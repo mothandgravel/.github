@@ -36,7 +36,7 @@ def build(check=False):
     telemetry_service = services + 'telemetry-interface-design/'
     kajo = DOMAIN + 'kajo/'
     pages = [(ROOT / 'docs/index.html', DOMAIN, 'Moth & Gravel — Independent Software & Kajo Lab', None),
-             (ROOT / 'docs/kajo/index.html', kajo, 'Kajo Lab — Offline Hardware Capture & Deterministic Replay | Moth & Gravel', None),
+             (ROOT / 'docs/kajo/index.html', kajo, 'Kajo Lab — Hardware Capture & Offline Replay | Moth & Gravel', None),
              (ROOT / 'docs/kajo/learn/first-replay/index.html', kajo + 'learn/first-replay/', 'Your first replay in Kajo Lab', None),
              (ROOT / 'docs/kajo/learn/light-sensor-to-forth/index.html', kajo + 'learn/light-sensor-to-forth/', 'From light sensor to Forth replay', None),
              (ROOT / 'docs/kajo/learn/foundations/index.html', kajo + 'learn/foundations/', 'Kajo Lab Foundations', None),
@@ -113,8 +113,19 @@ def build(check=False):
                         'image': kajo + 'images/kajo-social-cover.png',
                         'author': {'@id': organization['@id']}, 'publisher': {'@id': organization['@id']},
                     }
+                    clip = {
+                        '@type': 'VideoObject', '@id': kajo + '#clip',
+                        'name': 'Finding the first mismatch in Kajo Lab (16-second silent clip)',
+                        'description': 'Open a saved Raspberry Pi Pico recording of 1,751 observations, edit the threshold from 92 to 80, jump to the first mismatch at observation 425, and step through the comparison on the stack.',
+                        'thumbnailUrl': kajo + 'media/kajo-first-mismatch-poster.webp',
+                        'contentUrl': kajo + 'media/kajo-first-mismatch.mp4',
+                        'uploadDate': '2026-12-06T00:00:00Z',
+                        'duration': 'PT16S',
+                        'encodingFormat': 'video/mp4',
+                        'publisher': {'@id': organization['@id']},
+                    }
                     page['mainEntity'] = {'@id': app['@id']}
-                    graph.append(app)
+                    graph.extend([app, clip])
                 else:
                     crumbs.append((title, url))
             elif url.endswith('live-bench/'):
