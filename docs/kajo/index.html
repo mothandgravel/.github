@@ -5,17 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#17191b">
   <meta name="color-scheme" content="dark light">
-  <meta name="description" content="Kajo Lab is a workbench for studying small computers. Replay a real Raspberry Pi Pico recording and see what changes when you edit the rule.">
+  <meta name="description" content="Kajo Lab is an offline hardware capture, 3D circuit workbench, and deterministic rule-replay tool. Record real microcontroller inputs once and jump to the first mismatch.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Moth &amp; Gravel">
-  <meta property="og:title" content="Kajo Lab — Moth &amp; Gravel">
-  <meta property="og:description" content="Replay a Night Light recording and see where the same sensor reading led to two different commands.">
+  <meta property="og:title" content="Kajo Lab — Offline Hardware Capture &amp; Deterministic Replay | Moth &amp; Gravel">
+  <meta property="og:description" content="Capture real microcontroller inputs once. Replay Forth and Rust-subset rule changes offline and jump straight to the first mismatch.">
   <meta property="og:url" content="https://mothandgravel.com/kajo/">
-  <meta property="og:image" content="https://mothandgravel.com/kajo/images/night-light-workbench.webp">
-  <meta property="og:image:type" content="image/webp">
-  <meta property="og:image:width" content="1916">
-  <meta property="og:image:height" content="952">
-  <meta property="og:image:alt" content="Kajo Lab Workbench showing the Night Light breadboard model on a blue bench mat.">
+  <meta property="og:image" content="https://mothandgravel.com/kajo/images/kajo-social-cover.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Kajo Lab — Capture once. Replay offline. Compare waveform showing the first mismatch at observation 425.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://mothandgravel.com/kajo/images/kajo-social-cover.png">
   <link rel="canonical" href="https://mothandgravel.com/kajo/">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
@@ -24,155 +26,230 @@
   <script>document.documentElement.classList.add("has-js")</script>
   <script>(()=>{let t;try{t=localStorage.getItem("moth-and-gravel-theme")}catch(_){}const d=document.documentElement,c=t==="afterlight"||t==="night"?t:"system";d.dataset.themeChoice=c;d.dataset.theme=c!=="system"?c:matchMedia("(prefers-color-scheme: light)").matches?"afterlight":"night"})()</script>
   <script src="../assets/site.js" defer></script>
-  <title>Kajo Lab — Moth &amp; Gravel</title>
+  <title>Kajo Lab — Offline Hardware Capture &amp; Deterministic Replay | Moth &amp; Gravel</title>
+<!-- discovery:start -->
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://mothandgravel.com/#studio","name":"Moth & Gravel","url":"https://mothandgravel.com/","description":"An independent software studio in Finland building Kajo Lab and inspectable software for connected hardware, telemetry, and developer tools.","logo":"https://mothandgravel.com/assets/nav-mark.svg","image":"https://mothandgravel.com/assets/social-cover.png","email":"hello@mothandgravel.com","contactPoint":{"@type":"ContactPoint","contactType":"new enquiries","email":"hello@mothandgravel.com","availableLanguage":["en"],"url":"https://mothandgravel.com/#contact"},"knowsAbout":["Hardware capture","Deterministic replay","Embedded tooling","Interface design","Software engineering","Connected devices","Telemetry"],"location":{"@type":"Place","name":"Finland"},"founder":{"@type":"Person","name":"slideep"},"sameAs":["https://github.com/mothandgravel"]},{"@type":"WebSite","@id":"https://mothandgravel.com/#website","url":"https://mothandgravel.com/","name":"Moth & Gravel","inLanguage":"en","publisher":{"@id":"https://mothandgravel.com/#studio"}},{"@type":"WebPage","@id":"https://mothandgravel.com/kajo/#page","url":"https://mothandgravel.com/kajo/","name":"Kajo Lab — Offline Hardware Capture & Deterministic Replay | Moth & Gravel","inLanguage":"en","isPartOf":{"@id":"https://mothandgravel.com/#website"},"mainEntity":{"@id":"https://mothandgravel.com/kajo/#app"}},{"@type":"SoftwareApplication","@id":"https://mothandgravel.com/kajo/#app","url":"https://mothandgravel.com/kajo/","name":"Kajo Lab","applicationCategory":"DeveloperApplication","operatingSystem":"Windows","softwareVersion":"Preview (in preparation)","description":"Offline hardware capture, 3D circuit workbench, and deterministic rule-replay instrument.","image":"https://mothandgravel.com/kajo/images/kajo-social-cover.png","author":{"@id":"https://mothandgravel.com/#studio"},"publisher":{"@id":"https://mothandgravel.com/#studio"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Moth & Gravel","item":"https://mothandgravel.com/"},{"@type":"ListItem","position":2,"name":"Kajo Lab","item":"https://mothandgravel.com/kajo/"}]}]}</script>
+<!-- discovery:end -->
 </head>
 <body class="kajo-page">
   <a class="skip-link" href="#main">Skip to Kajo Lab</a>
   <!-- shared-header:start -->
 <header class="site-header shared-header" id="top"><div class="header-inner shell">
 <a class="brand" href="../" title="Moth &amp; Gravel home"><span class="brand-stamp" aria-hidden="true"><img src="../assets/nav-mark.svg" width="44" height="44" alt=""></span><span class="brand-type">MOTH <span class="brand-amp">&amp;</span> GRAVEL<span class="brand-sub">INDEPENDENT WORKS</span></span></a>
-<nav class="collection-nav" aria-label="Primary" lang="en"><a href="../services/">Services</a><a href="../specimens/">Specimens</a><a href="../notes/">Field notes</a><a href="./" aria-current="page">Kajo Lab</a><a href="../live-bench/">Live Bench</a><a href="../#contact">Contact</a></nav>
+<nav class="collection-nav" aria-label="Primary" lang="en"><a href="./" aria-current="page">Kajo Lab</a><a href="../specimens/">Specimens</a><a href="../notes/">Field notes</a><a href="../#contact">Contact</a></nav>
 <p class="header-mail"><a class="header-mail-link" href="mailto:hello@mothandgravel.com?subject=A%20question%20for%20Moth%20%26%20Gravel"><span class="header-mail-short">Email </span><span class="header-mail-address">hello@mothandgravel.com</span></a><button class="copy-mail" type="button" data-copy-email hidden>Copy<span class="visually-hidden"> email address</span></button></p>
 <button class="light-switch" id="light-switch" type="button"><span class="switch-orb" aria-hidden="true"></span><span class="switch-label"><span class="visually-hidden">Theme: </span><span data-theme-label>System</span></span></button>
 <details class="studio-index"><summary class="menu-toggle" id="menu-toggle" aria-controls="primary-nav"><span>Menu</span><span class="menu-bars" aria-hidden="true"><span></span><span></span></span></summary>
-<nav class="main-nav studio-sheet" id="primary-nav" aria-label="Studio index"><div class="nav-sheet-heading"><span class="mono">M+G / THE STUDIO INDEX</span><p>A few ways in.</p></div><a href="../specimens/"><span class="nav-sheet-index mono" aria-hidden="true">01</span><span class="nav-sheet-label">Specimens</span><span class="nav-sheet-hint">Working pieces you can look into.</span></a><a href="../notes/"><span class="nav-sheet-index mono" aria-hidden="true">02</span><span class="nav-sheet-label">Field notes</span><span class="nav-sheet-hint">What we noticed while making. Read or listen.</span></a><a href="../threads/something-happened/"><span class="nav-sheet-index mono" aria-hidden="true">03</span><span class="nav-sheet-label">Something happened. I can’t tell what.</span><span class="nav-sheet-hint">One question through several pieces.</span></a><a href="../#contact"><span class="nav-sheet-index mono" aria-hidden="true">04</span><span class="nav-sheet-label">Contact</span><span class="nav-sheet-hint">A rough edge, an unfinished idea, a question.</span></a><section class="nav-shortcuts" aria-labelledby="shortcut-heading"><p class="mono" id="shortcut-heading">Straight to.</p><div><a class="nav-shortcut" href="../specimens/maintenance-acceptance/tnt/"><strong>The measured TNT replay ↗</strong><span>Inside specimen 009 / 1,000 recorded departures.</span></a><a class="nav-shortcut" href="../notes/#listen-archive"><strong>Listen to the field notes ↗</strong><span>AI-narrated readings, conversations and a narration study.</span></a><a class="nav-shortcut" href="../investigations/"><strong>Three questions. Still open. ↗</strong><span>Freshness, recovery and the promise of a green light.</span></a></div></section><div class="nav-studio"><a href="../services/">Services</a><a href="./" aria-current="page">Kajo Lab</a><a href="../live-bench/">Live Bench</a><a href="../#ethos">The thinking</a><a href="../workbench/">Example workbench</a></div></nav></details>
+<nav class="main-nav studio-sheet" id="primary-nav" aria-label="Studio index"><div class="nav-sheet-heading"><span class="mono">M+G / THE STUDIO INDEX</span><p>A few ways in.</p></div><a href="./" aria-current="page"><span class="nav-sheet-index mono" aria-hidden="true">01</span><span class="nav-sheet-label">Kajo Lab</span><span class="nav-sheet-hint">Offline hardware capture and deterministic rule replay.</span></a><a href="../specimens/"><span class="nav-sheet-index mono" aria-hidden="true">02</span><span class="nav-sheet-label">Specimens</span><span class="nav-sheet-hint">Working pieces you can look into.</span></a><a href="../notes/"><span class="nav-sheet-index mono" aria-hidden="true">03</span><span class="nav-sheet-label">Field notes</span><span class="nav-sheet-hint">What we noticed while making. Read or listen.</span></a><a href="../#contact"><span class="nav-sheet-index mono" aria-hidden="true">04</span><span class="nav-sheet-label">Contact</span><span class="nav-sheet-hint">Preview access, hardware questions, or studio enquiries.</span></a><section class="nav-shortcuts" aria-labelledby="shortcut-heading"><p class="mono" id="shortcut-heading">Straight to.</p><div><a class="nav-shortcut" href="./learn/first-replay/"><strong>Try Kajo Lab replay ↗</strong><span>Change one threshold on a real Pico recording in your browser.</span></a><a class="nav-shortcut" href="../threads/something-happened/"><strong>Signals &amp; recovery thread ↗</strong><span>One question traced across LiveConnect, Ajo, and green lights.</span></a><a class="nav-shortcut" href="../investigations/"><strong>Three questions. Still open. ↗</strong><span>Freshness, recovery and the promise of a green light.</span></a></div></section><div class="nav-studio"><a href="../#studio">The studio</a><a href="../live-bench/">Live Bench</a><a href="../services/">Services</a></div></nav></details>
 </div></header>
 <!-- shared-header:end -->
-  <main class="kajo-main shell" id="main" tabindex="-1">
-    <nav class="kajo-crumb" aria-label="Kajo Lab"><a href="../investigations/#made-here">Made here</a><span aria-hidden="true">/</span><span aria-current="page">Kajo Lab</span></nav>
-    <section class="kajo-hero" aria-labelledby="kajo-title">
-      <div class="kajo-hero-copy">
-        <p class="kajo-eyebrow">Kajo Lab <span aria-hidden="true">·</span> Research preview</p>
-        <h1 class="kajo-title" id="kajo-title">Same reading.<br><em>Different result.</em></h1>
-        <p class="kajo-lede">What changes when you give a small computer the same inputs and a different rule? Kajo Lab lets you open a real recording, change one decision, and see where the two runs first disagree.</p>
-        <div class="kajo-actions">
-          <a class="kajo-button" href="./learn/first-replay/">Try your first replay <span aria-hidden="true">↗</span></a>
-          <a class="kajo-link" href="https://www.youtube.com/playlist?list=PLKHBQEIeZdas">Watch Kajo Lab 101 <span aria-hidden="true">↗</span></a>
-          <a class="kajo-link" href="https://discord.gg/hNbZRG3PnV">Discuss on Discord <span aria-hidden="true">↗</span></a>
+  <main id="main" tabindex="-1">
+    <div class="kajo-main shell">
+      <section class="kajo-hero" aria-labelledby="kajo-title">
+        <div class="kajo-hero-copy">
+          <p class="kajo-eyebrow">Kajo Lab <span aria-hidden="true">·</span> Rule replay for Pico &amp; ESP32-C3</p>
+          <h1 class="kajo-title" id="kajo-title">Capture once.<br><em>Replay offline.</em></h1>
+          <p class="kajo-lede">Record real sensor inputs from a Raspberry Pi Pico or XIAO ESP32-C3, edit a Forth or Rust-subset decision rule, and jump straight to the first mismatch—with the board unplugged.</p>
+          <div class="kajo-actions">
+            <a class="kajo-button" href="./learn/first-replay/">Try the browser replay <span aria-hidden="true">→</span></a>
+            <a class="kajo-link" href="#how-it-works">Watch 16s clip <span aria-hidden="true">↓</span></a>
+            <a class="kajo-link" href="#early-access">Get preview access <span aria-hidden="true">↓</span></a>
+          </div>
+          <p class="kajo-muted kajo-prerequisite">Runs on a saved Pico capture in your browser today. Standalone Windows preview builds and ordinary C / STM32 capture are in development.</p>
         </div>
-        <p class="kajo-muted kajo-prerequisite">The browser demo uses the included Pico recording. If you already have the Windows app, you can open your own recordings and design circuits.</p>
-      </div>
-      <figure class="kajo-trace">
-        <figcaption class="kajo-trace-label">
-          <span>Night Light <span aria-hidden="true">/</span> Raspberry Pi Pico</span>
-          <span>Saved recording</span>
-        </figcaption>
-        <div class="kajo-trace-body">
-          <div class="kajo-reading">
-            <p>Observation 425<small>Sensor reading</small></p>
-            <strong>88</strong>
+        <figure class="kajo-trace">
+          <figcaption class="kajo-trace-label">
+            <span>Night Light <span aria-hidden="true">/</span> Raspberry Pi Pico</span>
+            <span>Saved recording</span>
+          </figcaption>
+          <div class="kajo-trace-body">
+            <div class="kajo-reading">
+              <p>Observation 425<small>First mismatch · Sensor reading</small></p>
+              <strong>88</strong>
+            </div>
+            <div class="kajo-plot" role="img" aria-label="Ten recorded light sensor observations 421 to 430 with threshold lines at 92 (recorded ON at 425) and 80 (edited ON at 430).">
+              <div class="kajo-threshold kajo-threshold-rec" aria-hidden="true"><span>92 ON</span></div>
+              <div class="kajo-threshold kajo-threshold-ed" aria-hidden="true"><span>80 ON</span></div>
+              <!-- One bar per captured observation, 421–430. Scale: 0–150. -->
+              <span style="--level:89.33%"></span>
+              <span style="--level:80.67%"></span>
+              <span style="--level:72.67%"></span>
+              <span style="--level:65.33%"></span>
+              <span class="kajo-point" style="--level:58.67%"></span>
+              <span style="--level:61.33%"></span>
+              <span style="--level:59.33%"></span>
+              <span style="--level:56.67%"></span>
+              <span style="--level:53.33%"></span>
+              <span class="kajo-point-alt" style="--level:50.67%"></span>
+            </div>
+            <div class="kajo-plot-axis" aria-hidden="true"><span>421</span><span>425</span><span>430</span></div>
+            <dl class="kajo-commands">
+              <div>
+                <dt>Recorded rule (&lt; 92)</dt>
+                <dd><strong class="kajo-on">ON</strong><span>Flips ON at #425 (88)</span></dd>
+              </div>
+              <div>
+                <dt>Edited replay (&lt; 80)</dt>
+                <dd><strong class="kajo-off">OFF</strong><span>Stays OFF until #430 (76)</span></dd>
+              </div>
+            </dl>
           </div>
-          <div class="kajo-plot" aria-hidden="true">
-            <!-- One bar per captured observation, 421–430. Scale: 0–150. -->
-            <span style="--level:89.33%"></span>
-            <span style="--level:80.67%"></span>
-            <span style="--level:72.67%"></span>
-            <span style="--level:65.33%"></span>
-            <span class="kajo-point" style="--level:58.67%"></span>
-            <span style="--level:61.33%"></span>
-            <span style="--level:59.33%"></span>
-            <span style="--level:56.67%"></span>
-            <span style="--level:53.33%"></span>
-            <span style="--level:50.67%"></span>
-          </div>
-          <div class="kajo-plot-axis" aria-hidden="true"><span>421</span><span>425</span><span>430</span></div>
-          <dl class="kajo-commands">
+        </figure>
+      </section>
+
+      <section class="kajo-section" id="product" aria-labelledby="kajo-product-title">
+        <h2 id="kajo-product-title">See the mismatch, then step inside it.</h2>
+        <p>Replay feeds modified Forth and Rust-subset rule programs the exact same recorded hardware inputs every time, so you can locate the first mismatch without rebuilding the physical bench.</p>
+        <div class="kajo-product-gallery">
+          <figure class="kajo-product-figure kajo-product-figure-lead">
+            <a class="kajo-image-link" href="./images/night-light-compare.webp">
+              <img src="./images/night-light-compare.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Enlarge Kajo Lab’s Compare view at observation 425, showing 1,751 verified observations with 21 mismatches, A/B timing delta to observation 430, and the first mismatch at #425.">
+              <span class="kajo-image-action" aria-hidden="true">Open Compare full size ↗</span>
+            </a>
+            <figcaption><strong>01 · Compare</strong> Overlay edited rules across 1,751 exact hardware timestamps, measure A/B timing deltas (#425 to #430), inspect guest instruction counts, and jump straight to the first mismatch.</figcaption>
+          </figure>
+          <figure class="kajo-product-figure">
+            <a class="kajo-image-link" href="./images/night-light-step.webp">
+              <img src="./images/night-light-step.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Enlarge Kajo Lab Step Execution paused at observation 425 on a Rust guest with 88 and 80 on the operand stack right before the less-than comparison.">
+              <span class="kajo-image-action" aria-hidden="true">Open Step Execution full size ↗</span>
+            </a>
+            <figcaption><strong>02 · Step execution</strong> Pause at observation 425 and step instruction-by-instruction through operand stacks, call frames, and locals—here a Rust guest holds <code>[88 80]</code> right before <code>&lt;</code>.</figcaption>
+          </figure>
+          <figure class="kajo-product-figure">
+            <a class="kajo-image-link" href="./images/night-light-workbench.webp">
+              <img src="./images/night-light-workbench.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Enlarge the Kajo Lab Workbench showing a 3D Raspberry Pi Pico, photoresistor, LED, jumper routes, and simulated DC probes on the Night Light breadboard.">
+              <span class="kajo-image-action" aria-hidden="true">Open Workbench full size ↗</span>
+            </a>
+            <figcaption><strong>03 · Workbench</strong> Keep a 3D circuit model with jumper routing, wiring guides, and simulated DC probes right beside your recorded runs.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="kajo-section" id="how-it-works" aria-labelledby="kajo-how-title">
+        <h2 id="kajo-how-title">How capture works, and what you need.</h2>
+        <div class="kajo-specs-wrap">
+          <dl class="kajo-specs">
             <div>
-              <dt>Recorded command</dt>
-              <dd><strong class="kajo-on">ON</strong><span>Turns on below 92</span></dd>
+              <dt>Capture path</dt>
+              <dd>An on-board recorder exports timed observations over a single USB connection—no external logic analyzer required for supported reference boards.</dd>
             </div>
             <div>
-              <dt>Edited replay</dt>
-              <dd><strong class="kajo-off">OFF</strong><span>Turns on below 80</span></dd>
+              <dt>File format</dt>
+              <dd>Plain-text <code>.capture</code> files store exact microsecond timestamps, ADC readings, recorded outputs, and program source. The original file stays unchanged on disk.</dd>
+            </div>
+            <div>
+              <dt>Engines today</dt>
+              <dd>Built-in Forth VM and Rust-subset (<code>KAF1</code>) frame CPU with SHA-256 image identities. Ordinary C firmware capture and replay is in active development.</dd>
+            </div>
+            <div>
+              <dt>Platform</dt>
+              <dd>Windows desktop preview. Linux and macOS packaging are not yet available.</dd>
+            </div>
+            <div>
+              <dt>Licence &amp; price</dt>
+              <dd>Project-wide licence and pricing are still being finalized ahead of the first standalone preview release.</dd>
             </div>
           </dl>
+          <article class="kajo-video-card">
+            <video controls preload="none" muted playsinline width="1280" height="720" poster="./media/kajo-first-mismatch-poster.webp" aria-label="Finding the first mismatch in Kajo Lab, silent UI walkthrough" aria-describedby="kajo-film-sequence">
+              <source src="./media/kajo-first-mismatch.mp4" type="video/mp4">
+              <p><a href="./media/kajo-first-mismatch.mp4" download>Download the 16-second silent recording</a> or read the sequence below.</p>
+            </video>
+            <div class="kajo-video-body">
+              <p class="kajo-eyebrow">16-second silent clip · Recorded Pico inputs</p>
+              <h3>Watch the first mismatch in motion</h3>
+              <ol class="kajo-film-sequence" id="kajo-film-sequence">
+                <li>Open the saved Night Light recording of 1,751 observations. The recorded rule turns on below 92.</li>
+                <li>Change the threshold to 80 and run the replay. The Experimental result appears beside the recording.</li>
+                <li>Jump to the first mismatch, observation 425. The sensor reads 88. The recording says ON and the edited replay says OFF.</li>
+                <li>In Step Execution, a separate Rust guest example uses the same cutoff of 80. Step through its comparison and watch what changes on the stack.</li>
+              </ol>
+              <a class="kajo-link" href="./learn/first-replay/">Try this excerpt in your browser <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
         </div>
-      </figure>
-    </section>
+      </section>
 
-    <section class="kajo-section" aria-labelledby="kajo-product-title">
-      <h2 id="kajo-product-title">From breadboard to replay.</h2>
-      <p>Lay out a circuit in the Workbench. Then inspect a captured reading and compare what two versions of the program did with it.</p>
-      <p>Replay gives firmware developers the same recorded inputs every time, so you can test a rule change against real sensor data with the board unplugged.</p>
-      <div class="kajo-product-gallery">
-        <figure class="kajo-product-figure">
-          <a class="kajo-image-link" href="./images/night-light-workbench.webp">
-            <img src="./images/night-light-workbench.webp" width="1916" height="952" loading="lazy" decoding="async" alt="Enlarge the Kajo Lab Workbench showing a Pico, photoresistor and LED on the Night Light breadboard model.">
-            <span class="kajo-image-action" aria-hidden="true">Full size ↗</span>
-          </a>
-          <figcaption><strong>Workbench</strong> The Night Light circuit model, with its jumper routes on a blue bench mat.</figcaption>
-        </figure>
-        <figure class="kajo-product-figure">
-          <a class="kajo-image-link" href="./images/night-light-compare.webp">
-            <img src="./images/night-light-compare.webp" width="1330" height="738" loading="lazy" decoding="async" alt="Enlarge Kajo Lab’s Compare view at observation 425, with a recorded result of 1 and an experimental result of 0.">
-            <span class="kajo-image-action" aria-hidden="true">Full size ↗</span>
-          </a>
-          <figcaption><strong>Compare</strong> The first mismatch at observation 425. With input 88, the edited rule commands the LED to stay off.</figcaption>
-        </figure>
-      </div>
-    </section>
+      <section class="kajo-section" id="track" aria-labelledby="kajo-track-title">
+        <h2 id="kajo-track-title">On the bench today vs. what’s next.</h2>
+        <p>Kajo Lab separates what has already been verified on hardware from what is still in development.</p>
+        <div class="kajo-track-grid">
+          <article class="kajo-track-card kajo-track-today">
+            <span class="kajo-chip kajo-chip-today">On the bench today</span>
+            <h3>Small-board rule capture &amp; replay</h3>
+            <ul class="kajo-track-list">
+              <li>Windows desktop app with Compare mismatch diffing, instruction stepping, and 3D circuit Workbench.</li>
+              <li>Real Raspberry Pi Pico and XIAO ESP32-C3 runs replayed offline without hardware attached.</li>
+              <li>Forth VM and Rust-subset (<code>KAF1</code>) execution engines with deterministic output comparison.</li>
+            </ul>
+          </article>
+          <article class="kajo-track-card kajo-track-next">
+            <span class="kajo-chip kajo-chip-next">In development</span>
+            <h3>Industrial capture track: C, STM32 &amp; CAN FD</h3>
+            <ul class="kajo-track-list">
+              <li>Expanding from teaching rules toward capturing and replaying faults in ordinary C firmware.</li>
+              <li>Target STM32 reference boards in bring-up: <code>NUCLEO-F411RE</code> (timeout/retry/recovery) and <code>NUCLEO-G474RE</code> (CAN FD).</li>
+              <li>Self-contained Windows preview packaging and offline symbol labelling ahead of wider release.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
 
-    <section class="kajo-section kajo-learning-index" aria-labelledby="kajo-lessons-title">
-      <h2 id="kajo-lessons-title">Learn Kajo Lab</h2>
-      <p>Kajo uses Forth because its virtual machine fits on a microcontroller and lets you see what each instruction does. Run the same program on the same recorded inputs and you can repeat each step.</p>
-      <div class="kajo-grid">
-        <article class="kajo-card">
-          <p class="kajo-eyebrow">Start here</p>
-          <h3><a href="./learn/first-replay/">Your first replay</a></h3>
-          <p>Change one threshold and find the first decision that differs from the recording.</p>
+      <section class="kajo-section kajo-learning-index" id="walkthroughs" aria-labelledby="kajo-lessons-title">
+        <p class="kajo-eyebrow">Kajo Lab 101</p>
+        <h2 id="kajo-lessons-title">Guided walkthroughs</h2>
+        <p>Try the interactive browser replay first, or step through the reference guides below. Companion videos are on <a class="kajo-link" href="https://www.youtube.com/@mothandgravel" target="_blank" rel="noopener noreferrer">YouTube <span aria-hidden="true">↗</span></a>.</p>
+        <article class="kajo-feature-lesson">
+          <div>
+            <p class="kajo-eyebrow">01 · Start here · Interactive browser exercise</p>
+            <h3>Your first replay</h3>
+            <p>Change one threshold on a real Raspberry Pi Pico capture right in your browser and see where the recorded and edited commands first mismatch.</p>
+          </div>
+          <a class="kajo-button" href="./learn/first-replay/">Try your first replay <span aria-hidden="true">→</span></a>
         </article>
-        <article class="kajo-card">
-          <p class="kajo-eyebrow">Continue the series</p>
-          <h3><a href="./learn/light-sensor-to-forth/">From light sensor to Forth replay</a></h3>
-          <p>Follow a Pico measurement into Forth and see how the program arrives at an LED command.</p>
-        </article>
-        <article class="kajo-card">
-          <p class="kajo-eyebrow">Foundations</p>
-          <h3><a href="./learn/foundations/">Forth, Rust and the Pico</a></h3>
-          <p>Follow the same doubling rule through two software machines, then see what the Pico’s kernel does.</p>
-        </article>
-        <article class="kajo-card">
-          <p class="kajo-eyebrow">Forth</p>
-          <h3><a href="./learn/first-forth-word/">Write your first Forth word</a></h3>
-          <p>Define <code>double</code> and step through the two operations that turn 7 into 14.</p>
-        </article>
-        <article class="kajo-card">
-          <p class="kajo-eyebrow">Forth VM</p>
-          <h3><a href="./learn/forth-vm-101/">What the two stacks remember</a></h3>
-          <p>Follow a word call and see which stack holds the numbers and which holds the return address.</p>
-        </article>
-        <article class="kajo-card">
-          <p class="kajo-eyebrow">Rust guest · Windows Lab</p>
-          <h3><a href="./learn/same-rule-rust-guest/">Run the same rule as a Rust guest</a></h3>
-          <p>Double 7 in Forth and Rust, then find where each result appears in Lab.</p>
-        </article>
-        <article class="kajo-card">
-          <p class="kajo-eyebrow">Compiler and CPU</p>
-          <h3><a href="./learn/rust-source-to-kaf1/">From Rust source to KAF1</a></h3>
-          <p>Open the compiled image and step through the seven instructions that double 7.</p>
-        </article>
-      </div>
-      <p><a class="kajo-link" href="../live-bench/">See the first Live Bench question <span aria-hidden="true">↗</span></a></p>
-    </section>
-    <section class="kajo-section" aria-labelledby="kajo-contact-title">
-      <h2 id="kajo-contact-title">Tell us what you found.</h2>
-      <p>Tell us where a lesson helped or where you got stuck. If your team is building a connected device, we can also help with telemetry and firmware interfaces.</p>
-      <div class="kajo-actions">
-        <a class="kajo-link" href="mailto:hello@mothandgravel.com?subject=Kajo%20Lab%20feedback">Send Kajo Lab feedback</a>
-        <a class="kajo-link" href="../services/">Connected-device and firmware services <span aria-hidden="true">→</span></a>
+        <ol class="kajo-lesson-list" role="list">
+          <li><span class="kajo-lesson-num">02</span><a href="./learn/light-sensor-to-forth/">From light sensor to Forth replay</a><p>Follow a Pico ADC measurement into Forth and see how the program arrives at an LED command.</p></li>
+          <li><span class="kajo-lesson-num">03</span><a href="./learn/foundations/">Forth, Rust and the Pico</a><p>See how Kajo’s software machines and native ARM kernel task switching fit together.</p></li>
+          <li><span class="kajo-lesson-num">04</span><a href="./learn/first-forth-word/">Write your first Forth word</a><p>Define <code>double</code> and step through the two stack operations that turn 7 into 14.</p></li>
+          <li><span class="kajo-lesson-num">05</span><a href="./learn/forth-vm-101/">What the two stacks remember</a><p>Follow a word call and watch the data stack and return stack update frame by frame.</p></li>
+          <li><span class="kajo-lesson-num">06</span><a href="./learn/same-rule-rust-guest/">Run the same rule as a Rust guest</a><p>Run the same rule in Forth and in Kajo’s Rust subset, then inspect both outputs in Lab.</p></li>
+          <li><span class="kajo-lesson-num">07</span><a href="./learn/rust-source-to-kaf1/">From Rust source to KAF1</a><p>Inspect a compiled 124-byte program image and step through its seven instructions.</p></li>
+        </ol>
+      </section>
+    </div>
+
+    <section class="kajo-access-band" id="early-access" aria-labelledby="kajo-access-title">
+      <div class="shell kajo-access-inner">
+        <div>
+          <p class="kajo-eyebrow">EARLY ACCESS · WINDOWS PREVIEW</p>
+          <h2 id="kajo-access-title">Help shape<br><em>Kajo Lab v0.1.</em></h2>
+        </div>
+        <div class="kajo-access-right">
+          <p>Request early access to the first standalone Windows preview build, or tell us which STM32, C, or bus-capture workflow matters most on your bench.</p>
+          <div class="kajo-actions">
+            <a class="button-light" href="mailto:hello@mothandgravel.com?subject=Kajo%20Lab%20Windows%20preview%20access&amp;body=Hi%20Moth%20%26%20Gravel%2C%0A%0AI%27d%20like%20early%20access%20to%20the%20Kajo%20Lab%20Windows%20preview.%0A%0ATarget%20board%20%2F%20MCU%3A%20%0AWorkflow%20or%20bus%20of%20interest%20(Pico%20%2F%20XIAO%20%2F%20STM32%20%2F%20CAN%20FD%20%2F%20C)%3A%20%0AWhat%20I%27d%20like%20to%20capture%20or%20replay%3A%20">Email hello@mothandgravel.com <span aria-hidden="true">↗</span></a>
+            <button class="copy-mail" type="button" data-copy-email hidden>Copy<span class="visually-hidden"> email address</span></button>
+          </div>
+          <div class="kajo-access-links">
+            <a class="kajo-access-discord" href="https://discord.gg/hNbZRG3PnV" target="_blank" rel="noopener noreferrer">Discuss on Discord <span aria-hidden="true">↗</span></a>
+            <a class="kajo-access-discord" href="https://github.com/mothandgravel/.github/issues/new?template=signal.yml" target="_blank" rel="noopener noreferrer">Open a public GitHub issue <span aria-hidden="true">↗</span></a>
+          </div>
+          <p class="kajo-access-next">What happens next: we read every note personally and email you a preview build link as soon as standalone Windows packaging is ready. No mailing list, no spam.</p>
+        </div>
       </div>
     </section>
   </main>
-  <footer class="shell journey-footer kajo-footer">
-    <a href="../">Moth &amp; Gravel / Independent works</a>
+  <footer class="site-footer">
+    <div class="shell footer-inner"><a class="footer-brand" href="../">MOTH <span>&amp;</span> GRAVEL <small>INDEPENDENT WORKS</small></a><p class="footer-mail"><a href="mailto:hello@mothandgravel.com?subject=Kajo%20Lab">hello@mothandgravel.com</a><button class="copy-mail" type="button" data-copy-email hidden>Copy<span class="visually-hidden"> email address</span></button></p>
     <!-- shared-business:start -->
 <div class="footer-business shell" lang="en">
   <p>Based in Finland. We work with teams here and abroad, with calls and documentation in English and Finnish.</p>
   <p>B2B invoicing through <span>Kissamos Trade Goods</span> (<span><span lang="fi">Y-tunnus</span> 2929371-6</span>). NDA ready.</p>
 </div>
 <!-- shared-business:end -->
+    <div class="footer-end mono"><span>© <span id="year">2026</span> MOTH &amp; GRAVEL</span><span>DRAWN TO LIGHT. BUILT FOR ROUGH GROUND.</span><a href="https://github.com/mothandgravel" target="_blank" rel="noopener noreferrer">GITHUB ↗</a><a href="#top">BACK TO TOP ↑</a></div></div>
     <!-- shared-footer:start -->
-<nav class="shared-footer-nav shell" aria-label="Explore the studio"><a href="../specimens/">Specimens</a><a href="../notes/">Field notes</a><a href="../threads/something-happened/">Something happened. I can’t tell what.</a><a href="../#contact">Contact</a><a href="./" aria-current="page">Kajo Lab</a><a href="../live-bench/">Live Bench</a><a href="../workbench/">Example workbench</a></nav>
+<nav class="shared-footer-nav shell" aria-label="Explore the studio"><a href="./" aria-current="page">Kajo Lab</a><a href="../specimens/">Specimens</a><a href="../notes/">Field notes</a><a href="../investigations/">Investigations</a><a href="../services/">Services</a><a href="../#contact">Contact</a></nav>
 <!-- shared-footer:end -->
   </footer>
 </body>

@@ -49,17 +49,18 @@ try{
     assert(await page.locator('#light-switch').evaluate(el=>el===document.activeElement),label+': closed Escape steals focus');
     await menu.click();await page.keyboard.press('Tab');await page.keyboard.press('Shift+Tab');await closed(page,label+' leave by keyboard');
     assert(await menu.evaluate(el=>el===document.activeElement),label+': backward keyboard exit is trapped');
-    await menu.click();await page.locator('#primary-nav a[href="#ethos"]').click();await closed(page,label+' room selection');
-    assert(await page.evaluate(()=>document.activeElement.id==='ethos'),label+': room selection leaves hidden focus');
+    await menu.click();await page.locator('#primary-nav a[href="#studio"]').click();await closed(page,label+' room selection');
+    assert(await page.evaluate(()=>document.activeElement.id==='studio'),label+': room selection leaves hidden focus');
     await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}));await menu.click();
     await page.evaluate(()=>dispatchEvent(new Event('blur')));await closed(page,label+' blur');
     await menu.click();await page.mouse.click(3,200);await closed(page,label+' outside');
     await menu.click();await page.setViewportSize({width:width+1,height:760});await closed(page,label+' resize');
     await page.setViewportSize({width,height:900});
+    const expectedInk = theme === 'afterlight' ? 'rgb(32, 34, 34)' : 'rgb(241, 238, 230)';
     await page.locator('#field-notes').scrollIntoViewIfNeeded();
-    assert(await page.locator('#field-notes').evaluate(el=>getComputedStyle(el).color==='rgb(32, 34, 34)'),label+': reading room not on paper');
+    assert(await page.locator('#field-notes').evaluate((el, ink)=>getComputedStyle(el).color===ink, expectedInk),label+': reading room does not honor active theme');
     await page.locator('#work').scrollIntoViewIfNeeded();
-    assert(await page.locator('#work').evaluate(el=>getComputedStyle(el).color==='rgb(241, 238, 230)'),label+': material room lost its contrast');
+    assert(await page.locator('#work').evaluate((el, ink)=>getComputedStyle(el).color===ink, expectedInk),label+': material room does not honor active theme');
     assert(!(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth)),label+': horizontal overflow');
     if([390,1440].includes(width)){
       await page.locator('#field-notes').screenshot({path:join(output,label+'-reading.png'),style:'.site-header,.skip-link{visibility:hidden!important}'});

@@ -61,8 +61,8 @@ try {
     assert(await link.locator('.button-arrow').evaluate(el=>getComputedStyle(el).transform!=='none'),label+': pointer feedback absent');
     await link.focus(); await page.waitForTimeout(250);
     assert(await link.locator('.button-arrow').evaluate(el=>getComputedStyle(el).transform==='matrix(1, 0, 0, 1, 0, 0)'||getComputedStyle(el).transform==='none'),label+': keyboard arrow still moves');
-    await page.locator('#moth-interlude').scrollIntoViewIfNeeded();
-    await page.locator('#moth-interlude').screenshot({path:join(output,'light-room-'+label+'.png'),style:'.site-header{visibility:hidden!important}'});
+    await page.locator('#kajo-product').scrollIntoViewIfNeeded();
+    await page.locator('#kajo-product').screenshot({path:join(output,'light-room-'+label+'.png'),style:'.site-header{visibility:hidden!important}'});
     results.push({label,samples:samples.length}); await page.close();
   }
   for (const action of ['focus','reduced','blur','pagehide','resize','keyboard','leave']) {

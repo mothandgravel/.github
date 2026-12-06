@@ -123,7 +123,7 @@ def stack(notes, prefix, specimens=None):
     if not count:
         return ''
     return f'''<details class="editorial-stack">
-      <summary><span class="mono">RECENT WRITING / {count:02d}</span><strong>Lift the stack.</strong><span class="stack-hint">Open {count} {'note' if count == 1 else 'notes'} <span aria-hidden="true">↗</span></span></summary>
+      <summary><span class="mono">RECENT WRITING / {count:02d}</span><strong>Lift the stack.</strong><span class="stack-hint">Open {count} {'note' if count == 1 else 'notes'} <span aria-hidden="true">↓</span></span></summary>
       <div class="stack-entries">{''.join(row(n, prefix, specimens=specimens) for n in notes)}</div>
     </details>'''
 

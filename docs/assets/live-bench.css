@@ -169,48 +169,6 @@
   width: 100%;
 }
 
-.bench-home {
-  margin-block: 0 clamp(3rem, 7vw, 6.5rem);
-}
-
-.bench-home a {
-  display: grid;
-  grid-template-columns: clamp(8rem, 19vw, 15rem) minmax(0, 1fr) auto;
-  gap: clamp(.7rem, 2.7vw, 2rem);
-  align-items: center;
-  padding: clamp(.65rem, 1.7vw, 1.15rem);
-  border: 1px solid var(--line);
-  background: var(--surface);
-}
-
-.bench-home a:hover {
-  border-color: var(--gold);
-}
-
-.bench-home img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border: 1px solid var(--line);
-}
-
-.bench-home .bench-label {
-  margin: 0 0 .3rem;
-}
-
-.bench-home h2 {
-  margin: 0;
-  font: 900 clamp(1.05rem, 3.1vw, 2.85rem)/1.06 var(--sans);
-  letter-spacing: -.035em;
-}
-
-.bench-home-arrow {
-  align-self: center;
-  padding-inline: .4rem;
-  color: var(--gold-bright);
-  font-size: clamp(1.25rem, 4.5vw, 2rem);
-}
-
 @media (max-width: 1019px) {
   .bench-hero {
     grid-template-columns: minmax(0, 1fr);
@@ -254,14 +212,5 @@
   .bench-checks {
     grid-template-columns: minmax(0, 1fr);
     gap: .65rem;
-  }
-
-  .bench-home a {
-    grid-template-columns: clamp(5.25rem, 29vw, 8rem) minmax(0, 1fr) auto;
-    gap: .6rem;
-  }
-
-  .bench-home-arrow {
-    padding-inline: 0;
   }
 }

@@ -12,9 +12,18 @@
 
 </div>
 
-Behind Moth & Gravel is [slideep](https://mothandgravel.com/#studio), with 25+ years of systems experience. The studio builds interfaces and the software behind them, from cloud services and mobile apps to connected hardware.
+Behind Moth & Gravel is [slideep](https://mothandgravel.com/#studio), with 25+ years of systems experience. The studio builds developer instruments and inspectable software across embedded hardware, cloud services, and operator interfaces.
 
-### A first piece of work
+### First product: Kajo Lab
+
+**[Kajo Lab](https://mothandgravel.com/kajo/)** is an offline hardware capture, 3D circuit workbench, and deterministic rule-replay tool. Record real inputs from a microcontroller once, edit a rule, and jump straight to the first mismatch with the board unplugged.
+
+- **On the bench today:** Windows desktop preview in preparation, Raspberry Pi Pico and XIAO ESP32-C3 replay, Forth VM and Rust-subset (`KAF1`) stepping.
+- **In development:** Industrial capture track for ordinary C firmware on STM32 (`NUCLEO-F411RE` / `NUCLEO-G474RE` CAN FD).
+
+[Explore Kajo Lab](https://mothandgravel.com/kajo/) · [Get preview access](https://mothandgravel.com/kajo/#early-access) · [Try the browser replay](https://mothandgravel.com/kajo/learn/first-replay/) · [Discuss on Discord](https://discord.gg/hNbZRG3PnV)
+
+### Selective studio work
 
 One stubborn question, one artifact you can inspect and keep, then a decision about what to do next. Typically 1–2 weeks at a fixed fee. We agree on the scope and deliverable in writing before work starts.
 

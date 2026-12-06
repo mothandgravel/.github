@@ -17,7 +17,7 @@ try {
     assert(response.status()===200,'Collection must return 200');
     assert(await page.locator('.specimen-entry').count()===10,'Ten specimen identities, including Sohva');
     const primary=page.getByRole('navigation',{name:'Primary',exact:true});
-    for(const name of ['Services','Specimens','Field notes','Contact']) {
+    for(const name of ['Kajo Lab','Specimens','Field notes','Contact']) {
       assert(await primary.getByRole('link',{name,exact:true}).isVisible(),`Persistent ${name} link`);
     }
     assert(await primary.getByRole('link',{name:'Specimens',exact:true}).getAttribute('aria-current')==='page','Current collection state');
@@ -27,7 +27,7 @@ try {
     await page.waitForFunction(()=>document.querySelector('#menu-toggle').getAttribute('aria-expanded')==='true');
     const faces=await page.locator('.nav-sheet-label').evaluateAll(els=>els.map(el=>{const s=getComputedStyle(el);return [s.fontFamily,s.fontWeight,s.fontSize,s.lineHeight,s.textTransform].join('|');}));
     assert(faces.length===4 && new Set(faces).size===1,'All four numbered rows share exactly one type treatment');
-    assert(await page.locator('.nav-sheet-label').nth(1).evaluate(el=>el.clientHeight<=parseFloat(getComputedStyle(el).lineHeight)+1),'Field notes fits on one menu line');
+    assert(await page.locator('.nav-sheet-label').nth(2).evaluate(el=>el.clientHeight<=parseFloat(getComputedStyle(el).lineHeight)+1),'Field notes fits on one menu line');
     assert(await page.locator('.nav-shortcut').count()===3,'Exactly three curated shortcuts');
     assert(await page.locator('#primary-nav').evaluate(el=>{const b=el.getBoundingClientRect();return b.left>=0&&b.right<=innerWidth&&b.bottom<=innerHeight;}),'Sheet fits viewport');
     const open=await page.locator('#menu-toggle').boundingBox();
@@ -56,21 +56,22 @@ try {
       const page=await browser.newPage({viewport:{width:375,height:850},javaScriptEnabled:fallback!=='no-js'});
       if(fallback==='blocked-script')await page.route('**/assets/site.js',route=>route.abort());
       await page.goto(origin+path,{waitUntil:'networkidle'});
-      assert(await page.getByRole('navigation',{name:'Primary',exact:true}).getByRole('link',{name:'Services',exact:true}).isVisible(),`${path} services accessible without script`);
+      assert(await page.getByRole('navigation',{name:'Primary',exact:true}).getByRole('link',{name:'Kajo Lab',exact:true}).isVisible(),`${path} Kajo Lab accessible without script`);
       await page.locator('#menu-toggle').click();
       assert(await page.locator('#primary-nav').isVisible(),`${path} native disclosure opens`);
       assert(await page.locator('.nav-shortcut').count()===3,`${path} shortcuts authored`);
       await page.screenshot({path:`${output}/native-${path.replace(/[^a-z0-9]/gi,'_')}-${fallback}.png`});
       console.log(await page.locator('#primary-nav>a').first().boundingBox());
       await page.locator('#primary-nav>a').first().click();
-      assert(new URL(page.url()).pathname==='/specimens/',`${path} reaches actual collection`);
+      assert(new URL(page.url()).pathname==='/kajo/',`${path} reaches Kajo Lab`);
       results.push({path,fallback});await page.close();
     }
   }
-  for(const path of ['/specimens/maintenance-acceptance/tnt/','/specimens/coastal-watch/radar-replay/']) for(const theme of ['night','afterlight']) {
+  for(const path of ['/kajo/','/specimens/maintenance-acceptance/tnt/','/specimens/coastal-watch/radar-replay/']) for(const theme of ['night','afterlight']) {
     const page=await browser.newPage({viewport:{width:375,height:850},reducedMotion:'reduce'});
     await page.addInitScript(t=>localStorage.setItem('moth-and-gravel-theme',t),theme);
     await page.goto(origin+path,{waitUntil:'networkidle'});
+    assert(!await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),`${path} ${theme}: horizontal overflow`);
     await page.addScriptTag({content:axe.source});
     const violations=await page.evaluate(async()=> (await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']}})).violations);
     assert(!violations.length,`${path} ${theme}: ${JSON.stringify(violations)}`);

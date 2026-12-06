@@ -202,10 +202,10 @@ def main() -> int:
     # Sprint 02: public work must be real and all outbound actions usable.
     note_file = ROOT / "notes" / "001-curiosity-with-calluses.html"
     check(note_file.is_file(), "Field Note 001 is missing")
-    flagship_specimens = ('field-power', 'coastal-watch', 'maintenance-acceptance', 'sohva')
+    flagship_specimens = ('field-power', 'coastal-watch', 'maintenance-acceptance')
     check(html.count('class="work-card home-specimen"') == len(flagship_specimens)
           and all(f'class="work-card-link" href="./specimens/{name}/"' in html for name in flagship_specimens),
-          'Homepage should show the four flagship specimens')
+          'Homepage should show the three focused technical specimens')
     check('class="specimen-record"' not in html and 'href="./specimens/"' in html,
           'Homepage specimen summaries should link to the collection and keep records on their own pages')
     for name in ('ajo', 'skystack'):
@@ -342,8 +342,7 @@ def main() -> int:
         check('href="../../notes/006-map-leaves-room.html#bench-captures"' in mapping_html,
               'Mapping specimen must return to its visual addendum')
     check('assets/specimens.mjs' not in html, 'Detailed specimen handling should load on the record pages')
-    check("import('./assets/moth-interlude.mjs')" in html, 'Optional moth scene loader missing')
-    check('id="moth-interlude"' in html and 'id="moth-question"' in html, 'Moth interlude resting composition missing')
+    check('moth-interlude' not in html, 'Moth interlude must stay off the product-led homepage')
     for path in ('moth-interlude.mjs', 'moth-choreography.mjs', 'moth-interlude.css', 'moth-rig.svg'):
         check((ROOT / 'assets' / path).is_file(), f'Moth scene resource missing: {path}')
     rig = (ROOT / 'assets/moth-rig.svg').read_text(encoding='utf-8')
@@ -458,7 +457,9 @@ def main() -> int:
           'Curated thread missing from sitemap')
 
     # Discovery must survive a text-only request and agree with the public record.
-    for file in [ROOT / 'index.html', note_index, connection_page, mapping_page, maritime_page, thread_page] + [ROOT / 'notes' / n['slug'] for n in catalog]:
+    kajo_page = ROOT / 'kajo/index.html'
+    live_bench_page = ROOT / 'live-bench/index.html'
+    for file in [ROOT / 'index.html', kajo_page, live_bench_page, note_index, connection_page, mapping_page, maritime_page, thread_page] + [ROOT / 'notes' / n['slug'] for n in catalog]:
         source = file.read_text()
         blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', source, re.S)
         check(len(blocks) == 1, f'{file.name}: expected one generated identity graph')
@@ -537,13 +538,13 @@ def main() -> int:
         check('page coming' not in published.read_text(encoding='utf-8').lower()
               and 'page is coming' not in published.read_text(encoding='utf-8').lower(),
               f'{published.relative_to(ROOT)} still promises a page that is coming')
-    check('href="./workbench/">Example workbench</a>' in html, 'Example workbench must remain reachable')
+    check('href="./workbench/"' not in html, 'Fictional mending workbench must stay off the homepage')
     # The project register is served by the investigations index.
     index_items = re.findall(r'<li><strong>(?:<a href="[^"]+">)?([^<]+)(?:</a>)?</strong><span class="status" data-status="(\w+)">([^<]+)</span></li>',
                              (ROOT / 'investigations/index.html').read_text())
     check(len(index_items) == 17 and len({name for name, _, _ in index_items}) == 17,
           'Made here must list seventeen distinct projects on the investigations index')
-    check(('Kajo Lab', 'study', 'Research preview') in index_items, 'Kajo Lab research preview is missing from Made here')
+    check(('Kajo Lab', 'prototype', 'Windows preview in preparation') in index_items, 'Kajo Lab status is missing from Made here')
     for route in (
         'kajo/', 'kajo/learn/first-replay/', 'kajo/learn/light-sensor-to-forth/',
         'kajo/learn/foundations/', 'kajo/learn/first-forth-word/',
@@ -647,15 +648,32 @@ def main() -> int:
         check((ROOT / f'assets/playground/{toy}.mjs').is_file(), f'Missing playground toy {toy}')
     check('playground' not in re.sub(r'href="[^"]*"', '', html.split('<!-- home-style:end -->')[0]),
           'Toys and their styles must not load on the home page')
-    check({'first-piece-of-work', 'first-work', 'work', 'contact', 'contact-band'} <= parser.ids,
-          'Missing homepage engagement, compatibility, specimens or contact anchor')
-    legacy_specimens = ('ajo', 'skystack', 'kitronik', 'data-center', 'liveconnect', 'maritime-study')
+    check({'kajo-product', 'work', 'field-notes', 'studio', 'ethos', 'contact', 'contact-band'} <= parser.ids,
+          'Missing homepage Kajo Lab, specimens, field notes, studio, or contact anchor')
+    legacy_specimens = ('sohva', 'ajo', 'skystack', 'kitronik', 'data-center', 'liveconnect', 'maritime-study')
     check({f'specimen-{name}' for name in (*flagship_specimens, *legacy_specimens)} <= parser.ids,
           'Missing a homepage specimen anchor')
-    check('class="button button-brass" href="./services/"' in html
-          and 'class="under-link" href="./specimens/"' in html
-          and 'href="./services/#first-engagement"' in html,
-          'Homepage buyer routes must reach Services, Specimens and the canonical engagement terms')
+    check('class="button button-brass" href="./kajo/learn/first-replay/"' in html
+          and 'class="under-link" href="./kajo/"' in html
+          and 'id="kajo-product"' in html
+          and 'id="services"' not in html,
+          'Homepage flagship routes must lead with Kajo Lab browser replay and keep agency Services off the homepage')
+    check('live-bench.css' not in html and 'class="bench-home' not in html,
+          'Homepage must stay free of the unscheduled Live Bench banner and stylesheet')
+    kajo_html = (ROOT / 'kajo/index.html').read_text(encoding='utf-8')
+    check('PLKHBQEIeZdas' not in kajo_html and 'id="early-access"' in kajo_html
+          and '<!-- discovery:start -->' in kajo_html and '`.capture`' not in kajo_html,
+          'Kajo Lab page must expose early-access intake, structured data, clean markup, and no broken playlist link')
+    kajo_video = re.search(r'<video\b([^>]*)>', kajo_html)
+    check(kajo_video is not None and all(tok in kajo_video[1] for tok in ('controls', 'preload="none"', 'muted', 'playsinline', 'poster="./media/kajo-first-mismatch-poster.webp"', 'aria-describedby="kajo-film-sequence"'))
+          and 'autoplay' not in kajo_video[1] and 'id="kajo-film-sequence"' in kajo_html
+          and (ROOT / 'kajo/media/kajo-first-mismatch.mp4').is_file()
+          and (ROOT / 'kajo/media/kajo-first-mismatch-poster.webp').is_file(),
+          'Kajo Lab embedded clip must be silent, user-initiated, described, and backed by local media')
+    kajo_social = ROOT / 'kajo/images/kajo-social-cover.png'
+    check(kajo_social.is_file() and kajo_social.read_bytes()[:8] == b'\x89PNG\r\n\x1a\n'
+          and struct.unpack('>II', kajo_social.read_bytes()[16:24]) == (1200, 630),
+          'Kajo Lab social cover must be a 1200 by 630 PNG')
     services_html = (ROOT / 'services/index.html').read_text(encoding='utf-8')
     check('id="first-engagement"' in services_html, 'Missing the canonical Services engagement anchor')
     for area in ('header-mail', 'contact-mail', 'footer-mail'):

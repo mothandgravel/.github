@@ -16,15 +16,15 @@ def build(check=False):
     organization = {
         '@type': 'Organization', '@id': DOMAIN + '#studio',
         'name': 'Moth & Gravel', 'url': DOMAIN,
-        'description': 'An independent studio in Finland offering interface design and software engineering for cloud, mobile and connected products.',
+        'description': 'An independent software studio in Finland building Kajo Lab and inspectable software for connected hardware, telemetry, and developer tools.',
         'logo': DOMAIN + 'assets/nav-mark.svg',
         'image': DOMAIN + 'assets/social-cover.png',
         'email': 'hello@mothandgravel.com',
         'contactPoint': {'@type': 'ContactPoint', 'contactType': 'new enquiries',
                          'email': 'hello@mothandgravel.com', 'availableLanguage': ['en'],
                          'url': DOMAIN + '#contact'},
-        'knowsAbout': ['Interface design', 'Software engineering', 'Prototyping',
-                       'Cloud services', 'Mobile software', 'Connected devices', 'Telemetry'],
+        'knowsAbout': ['Hardware capture', 'Deterministic replay', 'Embedded tooling',
+                       'Interface design', 'Software engineering', 'Connected devices', 'Telemetry'],
         'location': {'@type': 'Place', 'name': 'Finland'},
         'founder': {'@type': 'Person', 'name': 'slideep'},
         'sameAs': ['https://github.com/mothandgravel'],
@@ -34,7 +34,17 @@ def build(check=False):
                'publisher': {'@id': organization['@id']}}
     services = DOMAIN + 'services/'
     telemetry_service = services + 'telemetry-interface-design/'
-    pages = [(ROOT / 'docs/index.html', DOMAIN, 'Moth & Gravel — Design & Software Engineering in Finland', None),
+    kajo = DOMAIN + 'kajo/'
+    pages = [(ROOT / 'docs/index.html', DOMAIN, 'Moth & Gravel — Independent Software & Kajo Lab', None),
+             (ROOT / 'docs/kajo/index.html', kajo, 'Kajo Lab — Offline Hardware Capture & Deterministic Replay | Moth & Gravel', None),
+             (ROOT / 'docs/kajo/learn/first-replay/index.html', kajo + 'learn/first-replay/', 'Your first replay in Kajo Lab', None),
+             (ROOT / 'docs/kajo/learn/light-sensor-to-forth/index.html', kajo + 'learn/light-sensor-to-forth/', 'From light sensor to Forth replay', None),
+             (ROOT / 'docs/kajo/learn/foundations/index.html', kajo + 'learn/foundations/', 'Kajo Lab Foundations', None),
+             (ROOT / 'docs/kajo/learn/first-forth-word/index.html', kajo + 'learn/first-forth-word/', 'Write your first Forth word', None),
+             (ROOT / 'docs/kajo/learn/forth-vm-101/index.html', kajo + 'learn/forth-vm-101/', 'Forth VM 101', None),
+             (ROOT / 'docs/kajo/learn/same-rule-rust-guest/index.html', kajo + 'learn/same-rule-rust-guest/', 'Run the same rule as a Rust guest', None),
+             (ROOT / 'docs/kajo/learn/rust-source-to-kaf1/index.html', kajo + 'learn/rust-source-to-kaf1/', 'From Rust Source to KAF1', None),
+             (ROOT / 'docs/live-bench/index.html', DOMAIN + 'live-bench/', 'Live Bench | Moth & Gravel', None),
              (ROOT / 'docs/services/index.html', services, 'Interface Design & Software Engineering | Moth & Gravel', None),
              (ROOT / 'docs/services/telemetry-interface-design/index.html', telemetry_service,
               'Operator Interface & Telemetry Dashboard Design | Moth & Gravel', None),
@@ -91,6 +101,24 @@ def build(check=False):
                                                 'name': n['title'], 'url': DOMAIN + 'notes/' + n['slug']}
                                                for i, n in enumerate(notes)]}]
                 page['mainEntity'] = {'@id': url + '#entries'}
+            elif url.startswith(kajo):
+                crumbs.append(('Kajo Lab', kajo))
+                if url == kajo:
+                    app = {
+                        '@type': 'SoftwareApplication', '@id': kajo + '#app', 'url': kajo,
+                        'name': 'Kajo Lab', 'applicationCategory': 'DeveloperApplication',
+                        'operatingSystem': 'Windows',
+                        'softwareVersion': 'Preview (in preparation)',
+                        'description': 'Offline hardware capture, 3D circuit workbench, and deterministic rule-replay instrument.',
+                        'image': kajo + 'images/kajo-social-cover.png',
+                        'author': {'@id': organization['@id']}, 'publisher': {'@id': organization['@id']},
+                    }
+                    page['mainEntity'] = {'@id': app['@id']}
+                    graph.append(app)
+                else:
+                    crumbs.append((title, url))
+            elif url.endswith('live-bench/'):
+                crumbs.append(('Live Bench', url))
             elif url.endswith('questions/'):
                 crumbs.append(('Shape a brief', url))
             elif url.startswith(services):

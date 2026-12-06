@@ -47,22 +47,17 @@ const snap = async (page, name) => {
   await page.screenshot({ path: join(output, `${name}.png`), fullPage: true, animations: "disabled" });
 };
 
-async function inspectFirstWork(page, label) {
-  const sheet = page.locator('#first-piece-of-work');
-  await sheet.scrollIntoViewIfNeeded();
-  assert(await sheet.locator('h3').isVisible(), label + ': first engagement is missing');
-  assert(await sheet.evaluate(el => el.closest('#services') !== null),
-    label + ': first engagement is not part of the short services overview');
-  assert(await page.locator('#services .home-service-lines li').count() === 4, label + ': expected four service lines');
-  assert(await sheet.evaluate(el => el.scrollWidth <= el.clientWidth + 2), label + ': first engagement is clipped');
-  assert(await sheet.locator('a[href="./services/#first-engagement"]').count() === 1,
-    label + ': first engagement does not reach its full terms');
-  assert(/Typically 1–2 weeks at a fixed fee/.test(await sheet.innerText()), label + ': published engagement terms missing');
+async function inspectKajoSpotlight(page, label) {
+  const section = page.locator('#kajo-product');
+  await section.scrollIntoViewIfNeeded();
+  assert(await section.locator('#kajo-product-title').isVisible(), label + ': Kajo Lab spotlight heading is missing');
+  assert(await section.locator('.home-kajo-card').count() === 2, label + ': expected two Kajo Lab product captures');
+  assert(await section.locator('a[href="./kajo/#early-access"]').count() === 1, label + ': early access CTA missing');
 }
 
 async function inspectSpecimens(page, label) {
   const cards = page.locator('.home-specimen');
-  const specimens = ['field-power', 'coastal-watch', 'maintenance-acceptance', 'sohva'];
+  const specimens = ['field-power', 'coastal-watch', 'maintenance-acceptance'];
   for (let i = 0; i < specimens.length; i++) {
     const card = cards.nth(i);
     assert(await card.getAttribute('id') === 'specimen-' + specimens[i], label + ': flagship order/identity changed');
@@ -70,14 +65,14 @@ async function inspectSpecimens(page, label) {
     assert(await card.locator(`.work-card-link[href="./specimens/${specimens[i]}/"]`).count() === 1, label + ': related study missing');
     assert(await card.evaluate(el => [...el.querySelectorAll('h3,p')].every(n => n.scrollWidth <= n.clientWidth + 2)), label + ': artifact text overflows');
   }
-  assert(await page.locator('#work > .shell > .section-lead a[href="./specimens/"]').count() === 1, label + ': full collection link missing');
+  assert(await page.locator('#work a[href="./specimens/"]').count() === 1, label + ': full collection link missing');
   assert(await page.locator('#work details').count() === 0, label + ': homepage should only have specimen summaries');
 }
 
 async function captureLandingSections(page, theme, width) {
   if ([390,1440].includes(width)) {
     await page.evaluate(() => document.activeElement?.blur());
-    await page.locator('#first-piece-of-work').screenshot({path:join(output,`first-work-${width}-${theme}.png`),animations:'disabled',style:'.site-header,.skip-link{visibility:hidden!important}'});
+    await page.locator('#kajo-product').screenshot({path:join(output,`kajo-spotlight-${width}-${theme}.png`),animations:'disabled',style:'.site-header,.skip-link{visibility:hidden!important}'});
     await page.locator('.work-grid').screenshot({path:join(output, `specimens-${width}-${theme}.png`),animations:'disabled',style:'.site-header,.skip-link{visibility:hidden!important}'});
   }
 }
@@ -164,7 +159,7 @@ try {
       }
       const backgroundLightness = luminance(background);
       const selectors = [
-        ".home-specimen-name",
+        ".home-specimen .home-specimen-name",
         ".work-card-content h3",
         ".work-card-content p",
       ];
@@ -233,7 +228,7 @@ try {
     assert(report.documentWidth <= viewport.width + 2,
       `${viewport.name}: horizontal overflow (${report.documentWidth}px > ${viewport.width}px)`);
     assert(report.imagesLoaded, `${viewport.name}: a brand image did not load`);
-    assert(await page.locator(".work-card-link").count() === 4, viewport.name + ": expected four related specimen studies");
+    assert(await page.locator("#work .work-card-link").count() === 3, viewport.name + ": expected three related specimen studies");
     assert(await page.locator(`.note-feature .editorial-link[href="./notes/${featured.slug}"]`).count() === 1,
       viewport.name + ": Selected Field Note is not an editorial feature");
     assert(await page.locator('#studio h2').isVisible(), viewport.name + ': studio introduction missing');
@@ -262,10 +257,10 @@ try {
     assert(report.workHeadingFits, `${viewport.name}: Workbench headline overflows its container`);
     assert(report.heroHeadingLines === 3,
       `${viewport.name}: headline wraps across ${report.heroHeadingLines} lines; target is 3`);
-    const expectedColumns = viewport.width <= 660 ? 1 : 2;
+    const expectedColumns = viewport.width <= 660 ? 1 : viewport.width <= 1020 ? 2 : 3;
     assert(report.workColumns === expectedColumns,
       `${viewport.name}: expected ${expectedColumns} work-card columns, found ${report.workColumns}`);
-    assert(report.workCards.length === 4, `${viewport.name}: expected four working specimens`);
+    assert(report.workCards.length === 3, `${viewport.name}: expected three working specimens`);
     for (let i = 1; i < report.workCards.length; i++) {
       const first = report.workCards[i - 1], second = report.workCards[i];
       assert(i % expectedColumns ? Math.abs(first.top - second.top) <= 2 : second.top >= first.bottom - 1,
@@ -289,7 +284,7 @@ try {
       `${viewport.name}: hero heading overlaps its action`);
     assert(errors.length === 0, `${viewport.name}: browser errors: ${errors.join("; ")}`);
 
-    await inspectFirstWork(page, viewport.name + " night");
+    await inspectKajoSpotlight(page, viewport.name + " night");
     await inspectSpecimens(page, viewport.name + " night", "night", viewport.width);
     report.nightCardContrast = await sampleCardContrast(page, `${viewport.name} night`);
     if (viewport.name === "wide-desktop" || viewport.name === "phone") {
@@ -314,7 +309,7 @@ try {
       `${viewport.name}: afterlight preference did not persist on reload`);
     assert((await theme.textContent()).trim() === "Theme: Afterlight",
       `${viewport.name}: reloaded theme control does not name the saved setting`);
-    await inspectFirstWork(page, viewport.name + " afterlight");
+    await inspectKajoSpotlight(page, viewport.name + " afterlight");
     await inspectSpecimens(page, viewport.name + " afterlight", "afterlight", viewport.width);
     report.afterlightCardContrast = await sampleCardContrast(page, `${viewport.name} afterlight`);
     if (viewport.name === "wide-desktop" || viewport.name === "phone") {
@@ -342,8 +337,8 @@ try {
         `${viewport.name}: closed menu steals keyboard focus`);
 
       await menu.click();
-      await page.locator('#primary-nav a[href="#ethos"]').click();
-      assert(await page.evaluate(() => document.activeElement?.id === "ethos"),
+      await page.locator('#primary-nav a[href="#studio"]').click();
+      assert(await page.evaluate(() => document.activeElement?.id === "studio"),
         `${viewport.name}: anchor navigation failed to move keyboard focus`);
     } else {
       assert(report.navVisible, `${viewport.name}: desktop navigation hidden`);
@@ -669,27 +664,24 @@ try {
     assert(await enquiry.locator(hash + ':target').count() === 1, `Legacy anchor ${hash} is missing`);
     assert(await headingRevealed(heading), `Legacy anchor ${hash} did not reveal its heading`);
   };
-  await enquiry.locator('.hero-actions a[href="./services/"]').click();
-  await enquiry.waitForURL(origin + '/services/');
+  await enquiry.locator('.hero-actions a[href="./kajo/"]').click();
+  await enquiry.waitForURL(origin + '/kajo/');
   await enquiry.goto(origin, { waitUntil: 'load' });
-  await enquiry.locator('.hero-actions a[href="./specimens/"]').click();
+  await enquiry.locator('.hero-actions a[href="./kajo/learn/first-replay/"]').click();
+  await enquiry.waitForURL(origin + '/kajo/learn/first-replay/');
+  await enquiry.goto(origin, { waitUntil: 'load' });
+  await enquiry.locator('#work a[href="./specimens/"]').click();
   await enquiry.waitForURL(origin + '/specimens/');
   const drawer = enquiry.locator('.work-sources');
   await drawer.locator('summary').press('Enter');
   assert(await drawer.locator('a').first().isVisible(), 'Specimen source drawer cannot be opened');
   await enquiry.goto(origin, { waitUntil: 'load' });
-  await enquiry.locator('#first-piece-of-work a[href="./services/#first-engagement"]').click();
-  await enquiry.waitForURL(origin + '/services/#first-engagement');
-  assert(await headingRevealed('#engagement-title'), 'Full engagement heading is obscured');
-  await enquiry.goto(origin, { waitUntil: 'load' });
   await expectAnchor(enquiry.getByRole('navigation', {name: 'Primary', exact: true}).getByRole('link', {name: 'Contact'}), '#contact', '#contact-title');
   assert(await enquiry.locator('#contact a[href^="mailto:hello@mothandgravel.com"]').first().isVisible(), 'Email route is hidden');
   assert(await enquiry.locator('#contact a[href*="issues/new"]').isVisible(), 'Public enquiry route is hidden');
-  await enquiry.locator('#contact a[href="./questions/"]').click();
-  assert(enquiry.url().endsWith('/questions/'), 'Contact does not reach the actual question sheet');
+  await enquiry.goto(origin + '/questions/', { waitUntil: 'load' });
   assert(await enquiry.locator('#making').isVisible(), 'Contact depends on script-only intake');
-  await expectLegacyAnchor('#first-work', '#first-work-title');
-  await expectLegacyAnchor('#first-piece-of-work', '#first-work-title');
+  await expectLegacyAnchor('#ethos', '#studio-title');
   await expectLegacyAnchor('#contact-band', '#contact-title');
   await enquiry.close();
   // Ensure this is a real raster asset, not an SVG-only sharing fallback.
