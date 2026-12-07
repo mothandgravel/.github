@@ -12,7 +12,7 @@
 
 </div>
 
-Behind Moth & Gravel is [slideep](https://mothandgravel.com/#studio), with 25+ years of systems experience. The studio builds developer instruments and inspectable software across embedded hardware, cloud services, and operator interfaces.
+Behind Moth & Gravel is [Perttu (slideep)](https://mothandgravel.com/#studio), with 25+ years of systems experience. The studio builds developer instruments and inspectable software across embedded hardware, cloud services, and operator interfaces.
 
 ### First product: Kajo Lab
 

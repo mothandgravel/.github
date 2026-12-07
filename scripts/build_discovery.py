@@ -26,7 +26,7 @@ def build(check=False):
         'knowsAbout': ['Hardware capture', 'Deterministic replay', 'Embedded tooling',
                        'Interface design', 'Software engineering', 'Connected devices', 'Telemetry'],
         'location': {'@type': 'Place', 'name': 'Finland'},
-        'founder': {'@type': 'Person', 'name': 'slideep'},
+        'founder': {'@type': 'Person', 'name': 'Perttu', 'alternateName': 'slideep'},
         'sameAs': ['https://github.com/mothandgravel'],
     }
     website = {'@type': 'WebSite', '@id': DOMAIN + '#website', 'url': DOMAIN,
@@ -37,6 +37,7 @@ def build(check=False):
     kajo = DOMAIN + 'kajo/'
     pages = [(ROOT / 'docs/index.html', DOMAIN, 'Moth & Gravel — Independent Software & Kajo Lab', None),
              (ROOT / 'docs/kajo/index.html', kajo, 'Kajo Lab — Hardware Capture & Offline Replay | Moth & Gravel', None),
+             (ROOT / 'docs/kajo/downloads/index.html', kajo + 'downloads/', 'Downloads & Releases', None),
              (ROOT / 'docs/kajo/learn/first-replay/index.html', kajo + 'learn/first-replay/', 'Your first replay in Kajo Lab', None),
              (ROOT / 'docs/kajo/learn/light-sensor-to-forth/index.html', kajo + 'learn/light-sensor-to-forth/', 'From light sensor to Forth replay', None),
              (ROOT / 'docs/kajo/learn/foundations/index.html', kajo + 'learn/foundations/', 'Kajo Lab Foundations', None),
@@ -104,15 +105,19 @@ def build(check=False):
             elif url.startswith(kajo):
                 crumbs.append(('Kajo Lab', kajo))
                 if url == kajo:
+                    manifest = json.loads((ROOT / 'docs/kajo/downloads/releases.json').read_text(encoding='utf-8'))
+                    desktop = manifest['desktop']
                     app = {
                         '@type': 'SoftwareApplication', '@id': kajo + '#app', 'url': kajo,
                         'name': 'Kajo Lab', 'applicationCategory': 'DeveloperApplication',
                         'operatingSystem': 'Windows',
-                        'softwareVersion': 'Preview (in preparation)',
+                        'softwareVersion': desktop['version'] if desktop.get('status') == 'available' else 'Preview (in preparation)',
                         'description': 'Offline hardware capture, 3D circuit workbench, and deterministic rule-replay instrument.',
                         'image': kajo + 'images/kajo-social-cover.png',
                         'author': {'@id': organization['@id']}, 'publisher': {'@id': organization['@id']},
                     }
+                    if desktop.get('status') == 'available' and desktop.get('downloadUrl'):
+                        app['downloadUrl'] = desktop['downloadUrl']
                     clip = {
                         '@type': 'VideoObject', '@id': kajo + '#clip',
                         'name': 'Finding the first mismatch in Kajo Lab (16-second silent clip)',
@@ -124,8 +129,19 @@ def build(check=False):
                         'encodingFormat': 'video/mp4',
                         'publisher': {'@id': organization['@id']},
                     }
+                    f411re_clip = {
+                        '@type': 'VideoObject', '@id': kajo + '#f411re-clip',
+                        'name': 'NUCLEO-F411RE ordinary C Modbus retry capture and offline replay (60-second silent showcase)',
+                        'description': 'Two physical 60-second UART captures on STM32 NUCLEO-F411RE exposing an early Modbus retry at 8.65 ms vs. a corrected 250.0 ms deadline recovering on attempt three.',
+                        'thumbnailUrl': kajo + 'media/kajo-f411re-showcase-poster.webp',
+                        'contentUrl': kajo + 'media/kajo-f411re-showcase.mp4',
+                        'uploadDate': '2026-12-07T00:00:00Z',
+                        'duration': 'PT60S',
+                        'encodingFormat': 'video/mp4',
+                        'publisher': {'@id': organization['@id']},
+                    }
                     page['mainEntity'] = {'@id': app['@id']}
-                    graph.extend([app, clip])
+                    graph.extend([app, clip, f411re_clip])
                 else:
                     crumbs.append((title, url))
             elif url.endswith('live-bench/'):

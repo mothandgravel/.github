@@ -508,6 +508,32 @@ ol.kajo-foundations-flow {margin: .9rem 0 .2rem; padding-left: 1.25rem; color: v
 .kajo-track-card h3 {margin: 0 0 .5rem; font: 800 1.25rem/1.2 var(--sans)}
 .kajo-track-list {margin: .65rem 0 0; padding-left: 1.2rem; color: var(--secondary)}
 .kajo-track-list li + li {margin-top: .45rem}
+.kajo-f411re-showcase {
+  margin-top: 1.25rem;
+  border: 1px solid #8a7b62;
+  background: #141a20;
+  color: #f4f2ed;
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, .95fr);
+  align-items: stretch;
+  box-shadow: 0 14px 30px -22px rgba(0,0,0,.55);
+}
+.kajo-f411re-showcase video {
+  display: block;
+  width: 100%;
+  height: auto;
+  align-self: center;
+  aspect-ratio: 16/9;
+  object-fit: contain;
+  background: #0d141a;
+  border-right: 1px solid #2b3c46;
+}
+.kajo-f411re-showcase .kajo-video-body {align-content: center; padding: clamp(1.1rem, 2.5vw, 1.6rem)}
+.kajo-section .kajo-f411re-showcase code {color: #9cd9cb}
+@media (max-width: 960px) {
+  .kajo-f411re-showcase {grid-template-columns: minmax(0, 1fr)}
+  .kajo-f411re-showcase video {height: auto; border-right: 0; border-bottom: 1px solid #2b3c46}
+}
 .kajo-feature-lesson {
   margin-top: 1.25rem;
   padding: clamp(1.15rem, 3vw, 1.85rem);
@@ -603,4 +629,256 @@ ol.kajo-foundations-flow {margin: .9rem 0 .2rem; padding-left: 1.25rem; color: v
   .replay-table thead th {font-size: .78rem}
   .kajo-sensor-table th small {font-size: .7rem}
   ol.kajo-sensor-stack {grid-template-columns: minmax(0, 1fr)}
+}
+
+/* Downloads & Releases (/kajo/downloads/) */
+.kajo-dl-hero {padding-block: clamp(2rem, 4.5vw, 3.6rem) clamp(1.5rem, 3vw, 2.4rem)}
+.kajo-dl-hero .kajo-title {max-width: 20ch}
+.kajo-dl-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: .5rem 1.5rem;
+  margin-bottom: .5rem;
+}
+.kajo-dl-section-head h2 {margin-bottom: 0}
+.kajo-dl-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, .95fr);
+  gap: clamp(1rem, 2.5vw, 1.8rem);
+  align-items: start;
+  margin-top: 1.25rem;
+}
+.kajo-dl-card {
+  min-width: 0;
+  background: #141a20;
+  color: #f4f2ed;
+  border: 1px solid #8a7b62;
+  box-shadow: 0 14px 30px -22px rgba(0,0,0,.55);
+}
+.kajo-dl-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem 1rem;
+  padding: .95rem clamp(1rem, 2.5vw, 1.5rem);
+  border-bottom: 1px solid #2b3c46;
+  background: #0d141a;
+}
+.kajo-dl-channel {font: 600 .72rem/1.4 var(--mono); letter-spacing: .08em; color: #b2c2c8}
+.kajo-dl-chip {
+  display: inline-block;
+  padding: .22rem .55rem;
+  font: 700 .72rem/1.4 var(--mono);
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+.kajo-dl-chip-prep {background: rgba(223, 193, 149, .14); color: #dfc195; border: 1px dashed #af9870}
+.kajo-dl-chip-live {background: rgba(156, 217, 203, .14); color: #9cd9cb; border: 1px solid #9cd9cb}
+.kajo-dl-card-body {padding: clamp(1.1rem, 2.6vw, 1.65rem); display: grid; gap: 1.1rem}
+.kajo-dl-card-body h3 {margin: 0; font: 800 clamp(1.35rem, 2.4vw, 1.85rem)/1.15 var(--sans); color: #f4f2ed}
+.kajo-dl-card-body > p {margin: 0; color: #c2ccd0; max-width: 60ch; line-height: 1.6}
+.kajo-dl-actions {display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.35rem}
+.kajo-dl-card .kajo-button {background: #dfc195; color: #17191b}
+.kajo-dl-card .kajo-button:hover {background: transparent; color: #dfc195; border-color: #dfc195}
+.kajo-dl-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .35em;
+  min-height: 44px;
+  font-weight: 650;
+  color: #dfc195;
+  text-decoration: underline;
+  text-decoration-color: #af9870;
+  text-underline-offset: .28em;
+}
+.kajo-dl-link:hover {color: #f4f2ed; text-decoration-color: currentColor}
+.kajo-dl-meta {margin: 0; border-top: 1px solid #2b3c46}
+.kajo-dl-meta > div {
+  display: grid;
+  grid-template-columns: minmax(0, 8.5rem) minmax(0, 1fr);
+  gap: .25rem 1rem;
+  padding: .68rem 0;
+  border-bottom: 1px solid #22303a;
+}
+.kajo-dl-meta dt {font: 600 .74rem/1.5 var(--mono); color: #dfc195; letter-spacing: .05em; text-transform: uppercase}
+.kajo-dl-meta dd {margin: 0; color: #c2ccd0; font-size: .9rem; line-height: 1.5}
+.kajo-dl-meta dd code {color: #9cd9cb}
+.kajo-hash-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem .85rem;
+  padding: .75rem .9rem;
+  background: #0d141a;
+  border: 1px solid #2b3c46;
+}
+.kajo-hash-row-surface {background: var(--surface-2); border-color: var(--line)}
+.kajo-hash-label {font: 700 .72rem/1.4 var(--mono); letter-spacing: .07em; color: #dfc195; flex-shrink: 0}
+.kajo-hash-row-surface .kajo-hash-label {color: var(--gold-bright)}
+.kajo-hash-value {
+  flex: 1 1 16rem;
+  min-width: 0;
+  font: 500 .8rem/1.45 var(--mono);
+  color: #9cd9cb;
+  overflow-wrap: anywhere;
+}
+.kajo-hash-hex {word-break: break-all}
+.kajo-hash-pending {
+  flex: 1 1 16rem;
+  min-width: 0;
+  font: 400 .86rem/1.45 var(--body);
+  color: #b2c2c8;
+}
+.kajo-section .kajo-dl-card code, .kajo-section .kajo-verify-cmd code {color: #9cd9cb}
+.kajo-section .kajo-hash-row-surface .kajo-hash-value {color: var(--ink)}
+.kajo-copy-btn {
+  min-height: 44px;
+  padding: .35rem .85rem;
+  border: 1px solid #8a7b62;
+  background: transparent;
+  color: #dfc195;
+  font: 600 .74rem/1.2 var(--mono);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.kajo-copy-btn:hover, .kajo-copy-btn:focus-visible {border-color: #dfc195; background: rgba(223, 193, 149, .12)}
+.kajo-copy-btn-surface {border-color: var(--line); color: var(--gold-bright)}
+.kajo-copy-btn-surface:hover, .kajo-copy-btn-surface:focus-visible {border-color: var(--gold-bright); background: color-mix(in srgb, var(--gold) 12%, transparent)}
+.kajo-dl-verify {
+  min-width: 0;
+  padding: clamp(1.1rem, 2.5vw, 1.55rem);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  display: grid;
+  gap: 1rem;
+}
+.kajo-dl-verify > * {min-width: 0}
+.kajo-dl-verify h3 {margin: 0; font: 800 1.2rem/1.2 var(--sans)}
+.kajo-dl-guarantees {margin: 0; padding-left: 1.15rem; color: var(--secondary); font-size: .92rem; line-height: 1.55}
+.kajo-dl-guarantees strong {color: var(--ink)}
+.kajo-dl-guarantees li + li {margin-top: .45rem}
+.kajo-verify-cmd {
+  min-width: 0;
+  border: 1px solid #2b3c46;
+  background: #141a20;
+  color: #f4f2ed;
+}
+.kajo-verify-cmd-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  padding: .45rem .75rem;
+  border-bottom: 1px solid #2b3c46;
+  background: #0d141a;
+  font: 600 .72rem/1.4 var(--mono);
+  color: #b2c2c8;
+  letter-spacing: .04em;
+}
+.kajo-verify-cmd pre {
+  margin: 0;
+  padding: .75rem .85rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: 500 .8rem/1.5 var(--mono);
+  color: #9cd9cb;
+}
+.kajo-verify-cmd pre code {color: inherit}
+.kajo-artifact-list {display: grid; gap: 1rem; margin-top: 1.25rem}
+.kajo-artifact-card {
+  min-width: 0;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  padding: clamp(1rem, 2.5vw, 1.5rem);
+  display: grid;
+  gap: 1rem;
+}
+.kajo-artifact-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+}
+.kajo-artifact-top > div:first-child {flex: 1 1 24rem; min-width: 0}
+.kajo-artifact-meta {margin: 0 0 .35rem; font: 600 .74rem/1.4 var(--mono); letter-spacing: .06em; color: var(--gold-bright)}
+.kajo-artifact-card h3 {margin: 0 0 .4rem; font: 800 1.25rem/1.2 var(--mono); overflow-wrap: anywhere}
+.kajo-artifact-top p:not(.kajo-artifact-meta):not(.kajo-artifact-lesson) {margin: 0; color: var(--secondary); max-width: 62ch; line-height: 1.58}
+.kajo-artifact-lesson {margin: .55rem 0 0}
+.kajo-artifact-actions {flex-shrink: 0}
+.kajo-compat-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, .95fr);
+  gap: clamp(1rem, 2.5vw, 2rem);
+  align-items: start;
+  margin-top: 1.25rem;
+}
+.kajo-compat-panel {
+  min-width: 0;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  padding: clamp(1rem, 2.5vw, 1.5rem);
+}
+.kajo-compat-panel h3 {margin: 0 0 .9rem; font: 800 1.2rem/1.2 var(--sans)}
+.kajo-compat-table {width: 100%; border-collapse: collapse; font-size: .9rem}
+.kajo-compat-table thead th {
+  text-align: left;
+  padding: .55rem .65rem .65rem 0;
+  border-bottom: 1px solid var(--line);
+  font: 600 .72rem/1.4 var(--mono);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+}
+.kajo-compat-table tbody td {
+  padding: .8rem .75rem .8rem 0;
+  border-bottom: 1px solid var(--line-soft);
+  vertical-align: top;
+  color: var(--secondary);
+  line-height: 1.5;
+}
+.kajo-compat-table tbody tr:last-child td {border-bottom: 0}
+.kajo-compat-table tbody td strong {display: block; color: var(--ink); font-size: .95rem}
+.kajo-compat-table tbody td small {display: block; margin-top: .15rem; font: 500 .74rem/1.35 var(--mono); color: var(--muted)}
+.kajo-compat-table .kajo-chip {margin: 0; white-space: nowrap}
+.kajo-dl-host-specs > div {grid-template-columns: minmax(0, 8.5rem) minmax(0, 1fr); padding: .72rem 0}
+.kajo-section ol.kajo-ledger {
+  list-style: none;
+  max-width: none;
+  margin: 1.2rem 0 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+.kajo-section .kajo-ledger li {
+  display: grid;
+  grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+  gap: .45rem 1.75rem;
+  align-items: baseline;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--line-soft);
+}
+.kajo-section .kajo-ledger li + li {margin-top: 0}
+.kajo-ledger-meta {display: grid; gap: .2rem}
+.kajo-ledger-ver {font: 800 1.05rem/1.25 var(--sans); color: var(--ink)}
+.kajo-ledger-date {font: 500 .76rem/1.4 var(--mono); color: var(--muted)}
+.kajo-ledger p {margin: 0; color: var(--secondary); line-height: 1.6; max-width: 68ch}
+@media (max-width: 960px) {
+  .kajo-dl-grid, .kajo-compat-grid {grid-template-columns: minmax(0, 1fr)}
+}
+@media (max-width: 720px) {
+  .kajo-section .kajo-ledger li {grid-template-columns: minmax(0, 1fr)}
+  .kajo-dl-meta > div, .kajo-dl-host-specs > div {grid-template-columns: minmax(0, 1fr)}
+}
+@media (max-width: 600px) {
+  .kajo-compat-table thead {position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%)}
+  .kajo-compat-table, .kajo-compat-table tbody, .kajo-compat-table tr, .kajo-compat-table td {display: block; width: 100%}
+  .kajo-compat-table tr {padding: .9rem 0; border-bottom: 1px solid var(--line-soft)}
+  .kajo-compat-table tr:first-child {padding-top: 0}
+  .kajo-compat-table tr:last-child {border-bottom: 0; padding-bottom: 0}
+  .kajo-compat-table tbody td {padding: 0; border-bottom: 0}
+  .kajo-compat-table tbody td + td {margin-top: .4rem}
 }

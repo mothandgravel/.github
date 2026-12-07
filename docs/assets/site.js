@@ -86,6 +86,22 @@
   }
   document.querySelectorAll("[data-copy-email]").forEach(enableCopy);
 
+  document.querySelectorAll("[data-copy-text]").forEach(button => {
+    button.hidden = false;
+    const text = button.getAttribute("data-copy-text") || "";
+    const desc = button.getAttribute("data-copy-label") || "text";
+    button.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(text);
+        button.textContent = "Copied";
+        say("Copied " + desc + ".");
+        setTimeout(() => { button.textContent = "Copy"; }, 2200);
+      } catch (_) {
+        say("Copying is unavailable here.");
+      }
+    });
+  });
+
   root.classList.add("has-site-controls");
 
   // The authored disclosure works without scripts. Enhancement only manages focus

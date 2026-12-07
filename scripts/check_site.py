@@ -473,7 +473,7 @@ def main() -> int:
             studio = next(n for n in graph if 'Organization' in types(n))
             check(studio.get('email') == 'hello@mothandgravel.com' and studio['contactPoint']['email'] == studio['email'],
                   f'{file.name}: studio enquiry address missing')
-            check(studio['name'] == 'Moth & Gravel' and studio['founder']['name'] == 'slideep',
+            check(studio['name'] == 'Moth & Gravel' and studio['founder']['name'] == 'Perttu' and studio['founder'].get('alternateName') == 'slideep',
                   f'{file.name}: public studio identity disagrees with visible copy')
             check(studio['location']['name'] == 'Finland', f'{file.name}: public location differs')
             # A street address or LocalBusiness classification needs verification first.
@@ -497,7 +497,7 @@ def main() -> int:
                       'Machine-readable collection differs from the published archive')
         except (ValueError, KeyError, StopIteration, AttributeError) as error:
             check(False, f'{file.name}: invalid discovery graph ({error})')
-    check('class="studio-copy"' in html and 'slideep in Finland' in html,
+    check('class="studio-copy"' in html and 'Perttu (slideep) in Finland' in html,
           'Machine identity must be backed by the visible studio bio and location')
     for route in ('questions', 'workbench', 'workbench/return'):
         path = ROOT / route / 'index.html'
@@ -546,7 +546,7 @@ def main() -> int:
           'Made here must list seventeen distinct projects on the investigations index')
     check(('Kajo Lab', 'prototype', 'Windows preview in preparation') in index_items, 'Kajo Lab status is missing from Made here')
     for route in (
-        'kajo/', 'kajo/learn/first-replay/', 'kajo/learn/light-sensor-to-forth/',
+        'kajo/', 'kajo/downloads/', 'kajo/learn/first-replay/', 'kajo/learn/light-sensor-to-forth/',
         'kajo/learn/foundations/', 'kajo/learn/first-forth-word/',
         'kajo/learn/forth-vm-101/', 'kajo/learn/same-rule-rust-guest/',
         'kajo/learn/rust-source-to-kaf1/',
@@ -664,12 +664,15 @@ def main() -> int:
     check('PLKHBQEIeZdas' not in kajo_html and 'id="early-access"' in kajo_html
           and '<!-- discovery:start -->' in kajo_html and '`.capture`' not in kajo_html,
           'Kajo Lab page must expose early-access intake, structured data, clean markup, and no broken playlist link')
-    kajo_video = re.search(r'<video\b([^>]*)>', kajo_html)
-    check(kajo_video is not None and all(tok in kajo_video[1] for tok in ('controls', 'preload="none"', 'muted', 'playsinline', 'poster="./media/kajo-first-mismatch-poster.webp"', 'aria-describedby="kajo-film-sequence"'))
-          and 'autoplay' not in kajo_video[1] and 'id="kajo-film-sequence"' in kajo_html
+    kajo_videos = re.findall(r'<video\b([^>]*)>', kajo_html)
+    check(len(kajo_videos) == 2
+          and all(all(tok in attrs for tok in ('controls', 'preload="none"', 'muted', 'playsinline', 'poster=', 'aria-describedby=')) and 'autoplay' not in attrs for attrs in kajo_videos)
+          and 'id="kajo-film-sequence"' in kajo_html and 'id="kajo-f411re-sequence"' in kajo_html
           and (ROOT / 'kajo/media/kajo-first-mismatch.mp4').is_file()
-          and (ROOT / 'kajo/media/kajo-first-mismatch-poster.webp').is_file(),
-          'Kajo Lab embedded clip must be silent, user-initiated, described, and backed by local media')
+          and (ROOT / 'kajo/media/kajo-first-mismatch-poster.webp').is_file()
+          and (ROOT / 'kajo/media/kajo-f411re-showcase.mp4').is_file()
+          and (ROOT / 'kajo/media/kajo-f411re-showcase-poster.webp').is_file(),
+          'Kajo Lab embedded clips must be silent, user-initiated, described, and backed by local media')
     kajo_social = ROOT / 'kajo/images/kajo-social-cover.png'
     check(kajo_social.is_file() and kajo_social.read_bytes()[:8] == b'\x89PNG\r\n\x1a\n'
           and struct.unpack('>II', kajo_social.read_bytes()[16:24]) == (1200, 630),

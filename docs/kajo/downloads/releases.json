@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "channel": "preview",
+  "desktop": {
+    "status": "in_preparation",
+    "version": null,
+    "buildCommit": "6fbd02d",
+    "releasedAt": null,
+    "platform": "Windows 10 / 11 (64-bit x64)",
+    "packaging": "Portable ZIP — unpack anywhere, no installer or administrator rights required",
+    "signing": "Unsigned during early preview; SHA-256 checksums will be published for every build (Windows SmartScreen will prompt on first run).",
+    "otherPlatforms": "Linux and macOS builds are not yet available.",
+    "downloadUrl": null,
+    "checksumsUrl": null,
+    "filename": null,
+    "bytes": null,
+    "sha256": null
+  },
+  "artifacts": [
+    {
+      "id": "f411re-raw-logs",
+      "name": "Kajo_F411RE_Raw_Logs.zip",
+      "version": "v1",
+      "summary": "Exploratory direct 3.3V UART (no RS-485 transceiver) Modbus retry captures (two 60-second runs on NUCLEO-F411RE + Pico 2 W), host C replay outputs, audit JSONs, and internal SHA256SUMS.txt.",
+      "href": "./f411re/v1/Kajo_F411RE_Raw_Logs.zip",
+      "format": "ZIP archive",
+      "bytes": 20022,
+      "sha256": "3f85901475a697a384110a365ce85140879ed6b433222f457d5eaa6097c20d63",
+      "lessonHref": "../#f411re-showcase",
+      "lessonLabel": "Watch the 60s NUCLEO-F411RE showcase"
+    },
+    {
+      "id": "night-light-pico-capture",
+      "name": "Night-Light-Pico.capture",
+      "version": "v1",
+      "summary": "1,751 light-sensor observations from a Raspberry Pi Pico (35 s recording, microsecond timestamps, original Forth rule < 92).",
+      "href": "./first-replay/v1/Night-Light-Pico.capture",
+      "format": "Plain-text .capture",
+      "bytes": 61198,
+      "sha256": "3712be60380f2399b6817fcdbddaa4fa601bc967348b665ef82720b73a65ecd3",
+      "lessonHref": "../learn/first-replay/",
+      "lessonLabel": "Used in Your first replay"
+    },
+    {
+      "id": "first-replay-practice-zip",
+      "name": "Your-First-Replay-Practice.zip",
+      "version": "v1",
+      "summary": "Offline practice pack containing the Night Light capture plus starter Forth and Rust-subset rule drafts.",
+      "href": "./first-replay/v1/Your-First-Replay-Practice.zip",
+      "format": "ZIP archive",
+      "bytes": 24265,
+      "sha256": "0068bffeab6fd9bf740f6913239d79e6628ad231541e72e20f3e304211af2fca",
+      "lessonHref": "../learn/first-replay/",
+      "lessonLabel": "Practice pack for Kajo Lab 101"
+    }
+  ],
+  "releases": [
+    {
+      "version": "NUCLEO-F411RE UART bench evidence v1",
+      "date": "2026-12-07",
+      "build": "6fbd02d",
+      "scope": "Published two exploratory direct 3.3V UART 60-second ordinary-C Modbus timeout/retry captures (fault 8.65 ms vs. corrected 250.0 ms, CRC-valid recovery frame 01 01 01 AA D1 F7) with host C replay outputs and Kajo Lab importer preview."
+    },
+    {
+      "version": "Windows x64 preview (in preparation)",
+      "date": "2026-12-06",
+      "build": "8e0ca7c",
+      "scope": "Compare mismatch diffing (#425 / #430 A/B timing delta), Forth VM & Rust-subset (KAF1) instruction stepping, and native GPU 3D Pico Workbench captured on Windows x64. Self-contained portable ZIP packaging in progress."
+    },
+    {
+      "version": "Pico sample captures v1",
+      "date": "2026-11-26",
+      "build": "first-replay/v1",
+      "scope": "Published SHA-256-pinned Night-Light-Pico.capture (1,751 observations) and Your-First-Replay-Practice.zip for offline inspection and browser replay parity."
+    }
+  ]
+}

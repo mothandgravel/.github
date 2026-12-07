@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en" data-theme="night">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17191b">
+  <meta name="color-scheme" content="dark light">
+  <meta name="description" content="Kajo Lab Windows x64 portable ZIP preview status, SHA-256 verified Raspberry Pi Pico sample captures, board compatibility matrix, and release ledger.">
+  <link rel="canonical" href="https://mothandgravel.com/kajo/downloads/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Moth &amp; Gravel">
+  <meta property="og:title" content="Downloads &amp; Releases — Kajo Lab | Moth &amp; Gravel">
+  <meta property="og:description" content="Kajo Lab Windows x64 portable ZIP preview status, SHA-256 verified sample captures, board compatibility, and offline verification commands.">
+  <meta property="og:url" content="https://mothandgravel.com/kajo/downloads/">
+  <meta property="og:image" content="https://mothandgravel.com/kajo/images/kajo-social-cover.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Kajo Lab — Capture once. Replay offline. Compare waveform showing the first mismatch at observation 425.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://mothandgravel.com/kajo/images/kajo-social-cover.png">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../kajo.css">
+  <script>document.documentElement.classList.add("has-js")</script>
+  <script>(()=>{let t;try{t=localStorage.getItem("moth-and-gravel-theme")}catch(_){}const d=document.documentElement,c=t==="afterlight"||t==="night"?t:"system";d.dataset.themeChoice=c;d.dataset.theme=c!=="system"?c:matchMedia("(prefers-color-scheme: light)").matches?"afterlight":"night"})()</script>
+  <script src="../../assets/site.js" defer></script>
+  <title>Downloads &amp; Releases — Kajo Lab | Moth &amp; Gravel</title>
+<!-- discovery:start -->
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://mothandgravel.com/#studio","name":"Moth & Gravel","url":"https://mothandgravel.com/","description":"An independent software studio in Finland building Kajo Lab and inspectable software for connected hardware, telemetry, and developer tools.","logo":"https://mothandgravel.com/assets/nav-mark.svg","image":"https://mothandgravel.com/assets/social-cover.png","email":"hello@mothandgravel.com","contactPoint":{"@type":"ContactPoint","contactType":"new enquiries","email":"hello@mothandgravel.com","availableLanguage":["en"],"url":"https://mothandgravel.com/#contact"},"knowsAbout":["Hardware capture","Deterministic replay","Embedded tooling","Interface design","Software engineering","Connected devices","Telemetry"],"location":{"@type":"Place","name":"Finland"},"founder":{"@type":"Person","name":"Perttu","alternateName":"slideep"},"sameAs":["https://github.com/mothandgravel"]},{"@type":"WebSite","@id":"https://mothandgravel.com/#website","url":"https://mothandgravel.com/","name":"Moth & Gravel","inLanguage":"en","publisher":{"@id":"https://mothandgravel.com/#studio"}},{"@type":"WebPage","@id":"https://mothandgravel.com/kajo/downloads/#page","url":"https://mothandgravel.com/kajo/downloads/","name":"Downloads & Releases","inLanguage":"en","isPartOf":{"@id":"https://mothandgravel.com/#website"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Moth & Gravel","item":"https://mothandgravel.com/"},{"@type":"ListItem","position":2,"name":"Kajo Lab","item":"https://mothandgravel.com/kajo/"},{"@type":"ListItem","position":3,"name":"Downloads & Releases","item":"https://mothandgravel.com/kajo/downloads/"}]}]}</script>
+<!-- discovery:end -->
+</head>
+<body class="kajo-page">
+  <a class="skip-link" href="#main">Skip to downloads</a>
+  <!-- shared-header:start -->
+<header class="site-header shared-header" id="top"><div class="header-inner shell">
+<a class="brand" href="../../" title="Moth &amp; Gravel home"><span class="brand-stamp" aria-hidden="true"><img src="../../assets/nav-mark.svg" width="44" height="44" alt=""></span><span class="brand-type">MOTH <span class="brand-amp">&amp;</span> GRAVEL<span class="brand-sub">INDEPENDENT WORKS</span></span></a>
+<nav class="collection-nav" aria-label="Primary" lang="en"><a href="../" aria-current="location">Kajo Lab</a><a href="../../specimens/">Specimens</a><a href="../../notes/">Field notes</a><a href="../../#contact">Contact</a></nav>
+<p class="header-mail"><a class="header-mail-link" href="mailto:hello@mothandgravel.com?subject=A%20question%20for%20Moth%20%26%20Gravel"><span class="header-mail-short">Email </span><span class="header-mail-address">hello@mothandgravel.com</span></a><button class="copy-mail" type="button" data-copy-email hidden>Copy<span class="visually-hidden"> email address</span></button></p>
+<button class="light-switch" id="light-switch" type="button"><span class="switch-orb" aria-hidden="true"></span><span class="switch-label"><span class="visually-hidden">Theme: </span><span data-theme-label>System</span></span></button>
+<details class="studio-index"><summary class="menu-toggle" id="menu-toggle" aria-controls="primary-nav"><span>Menu</span><span class="menu-bars" aria-hidden="true"><span></span><span></span></span></summary>
+<nav class="main-nav studio-sheet" id="primary-nav" aria-label="Studio index"><div class="nav-sheet-heading"><span class="mono">M+G / THE STUDIO INDEX</span><p>A few ways in.</p></div><a href="../" aria-current="location"><span class="nav-sheet-index mono" aria-hidden="true">01</span><span class="nav-sheet-label">Kajo Lab</span><span class="nav-sheet-hint">Offline hardware capture and deterministic rule replay.</span></a><a href="../../specimens/"><span class="nav-sheet-index mono" aria-hidden="true">02</span><span class="nav-sheet-label">Specimens</span><span class="nav-sheet-hint">Working pieces you can look into.</span></a><a href="../../notes/"><span class="nav-sheet-index mono" aria-hidden="true">03</span><span class="nav-sheet-label">Field notes</span><span class="nav-sheet-hint">What we noticed while making. Read or listen.</span></a><a href="../../#contact"><span class="nav-sheet-index mono" aria-hidden="true">04</span><span class="nav-sheet-label">Contact</span><span class="nav-sheet-hint">Preview access, hardware questions, or studio enquiries.</span></a><section class="nav-shortcuts" aria-labelledby="shortcut-heading"><p class="mono" id="shortcut-heading">Straight to.</p><div><a class="nav-shortcut" href="../learn/first-replay/"><strong>Try Kajo Lab replay ↗</strong><span>Change one threshold on a real Pico recording in your browser.</span></a><a class="nav-shortcut" href="../../threads/something-happened/"><strong>Signals &amp; recovery thread ↗</strong><span>One question traced across LiveConnect, Ajo, and green lights.</span></a><a class="nav-shortcut" href="../../investigations/"><strong>Three questions. Still open. ↗</strong><span>Freshness, recovery and the promise of a green light.</span></a></div></section><div class="nav-studio"><a href="../../#studio">The studio</a><a href="../../live-bench/">Live Bench</a><a href="../../services/">Services</a></div></nav></details>
+</div></header>
+<!-- shared-header:end -->
+
+  <main id="main" tabindex="-1">
+    <div class="kajo-main shell">
+      <nav class="kajo-crumb" aria-label="Kajo Lab"><a href="../">Kajo Lab</a> <span aria-hidden="true">/</span> <span aria-current="page">Downloads &amp; Releases</span></nav>
+
+      <header class="kajo-intro kajo-dl-hero">
+        <p class="kajo-eyebrow">Kajo Lab <span aria-hidden="true">·</span> Releases &amp; Artifacts</p>
+        <h1 class="kajo-title" id="downloads-title">Downloads &amp; <em>verification.</em></h1>
+        <p class="kajo-lede">Windows x64 portable ZIP preview in preparation; SHA-256-pinned hardware captures and NUCLEO-F411RE bench logs available to download today.</p>
+      </header>
+
+      <section class="kajo-section" id="desktop" aria-labelledby="kajo-desktop-title">
+        <h2 id="kajo-desktop-title">Desktop application</h2>
+        <p>Kajo Lab is packaged as a self-contained portable Windows x64 ZIP—no installer, no administrator privileges, and no background updater. Early preview builds will be unsigned and paired with SHA-256 digests.</p>
+        <!-- kajo-desktop-release:start -->
+<div class="kajo-dl-grid">
+  <article class="kajo-dl-card">
+    <div class="kajo-dl-card-head">
+      <span class="kajo-dl-chip kajo-dl-chip-prep">Windows preview · In preparation</span>
+      <span class="kajo-dl-channel">PORTABLE ZIP · OFFLINE</span>
+    </div>
+    <div class="kajo-dl-card-body">
+      <h3>Kajo Lab Desktop (Windows x64)</h3>
+      <p>Self-contained desktop instrument for offline hardware capture inspection, Compare mismatch diffing, Forth/Rust-subset stepping, and 3D circuit workbench.</p>
+      <div class="kajo-dl-actions"><a class="kajo-button" href="#preview-access">Request preview access <span aria-hidden="true">→</span></a><a class="kajo-dl-link" href="../learn/first-replay/">Try browser replay today <span aria-hidden="true">→</span></a></div>
+      <dl class="kajo-dl-meta">
+        <div><dt>Platform</dt><dd>Windows 10 / 11 (64-bit x64)</dd></div>
+        <div><dt>Packaging</dt><dd>Portable ZIP — unpack anywhere, no installer or administrator rights required</dd></div>
+        <div><dt>Current build</dt><dd><code>6fbd02d</code> (portable ZIP in preparation)</dd></div>
+        <div><dt>Code signing</dt><dd>Unsigned during early preview; SHA-256 checksums will be published for every build (Windows SmartScreen will prompt on first run).</dd></div>
+        <div><dt>Other OS</dt><dd>Linux and macOS builds are not yet available.</dd></div>
+      </dl>
+      <div class="kajo-hash-row"><span class="kajo-hash-label">SHA-256</span><span class="kajo-hash-pending">Published here once the first Windows x64 preview archive is hosted.</span></div>
+    </div>
+  </article>
+  <aside class="kajo-dl-verify" aria-labelledby="kajo-verify-title">
+    <h3 id="kajo-verify-title">Verification &amp; offline contract</h3>
+    <ul class="kajo-dl-guarantees">
+      <li><strong>No network dependency:</strong> no account, no license check, and zero background telemetry.</li>
+      <li><strong>Read-only captures:</strong> original <code>.capture</code> and raw bench logs stay untouched on disk.</li>
+      <li><strong>Portable footprint:</strong> unpack to any folder; delete the folder to remove cleanly.</li>
+      <li><strong>Windows SmartScreen:</strong> early preview builds are unsigned—compare the SHA-256 digest before running.</li>
+    </ul>
+    <div class="kajo-verify-cmd">
+      <div class="kajo-verify-cmd-head">
+        <span>Verify a sample download on Windows (PowerShell)</span>
+        <button class="kajo-copy-btn" type="button" data-copy-text="Get-FileHash .\Kajo_F411RE_Raw_Logs.zip -Algorithm SHA256" data-copy-label="PowerShell hash command" hidden>Copy</button>
+      </div>
+      <pre><code>Get-FileHash .\Kajo_F411RE_Raw_Logs.zip -Algorithm SHA256</code></pre>
+    </div>
+    <div class="kajo-verify-cmd">
+      <div class="kajo-verify-cmd-head">
+        <span>Verify a sample download on Linux / macOS / WSL</span>
+        <button class="kajo-copy-btn" type="button" data-copy-text="sha256sum Kajo_F411RE_Raw_Logs.zip" data-copy-label="sha256sum command" hidden>Copy</button>
+      </div>
+      <pre><code>sha256sum Kajo_F411RE_Raw_Logs.zip</code></pre>
+    </div>
+  </aside>
+</div>
+<!-- kajo-desktop-release:end -->
+      </section>
+
+      <section class="kajo-section" id="samples" aria-labelledby="kajo-samples-title">
+        <div class="kajo-dl-section-head">
+          <div>
+            <p class="kajo-eyebrow">Available today · SHA-256 pinned</p>
+            <h2 id="kajo-samples-title">Verified sample captures &amp; practice packs</h2>
+          </div>
+          <a class="kajo-link" href="./releases.json">Machine-readable releases.json <span aria-hidden="true">→</span></a>
+        </div>
+        <p>Real hardware recordings and replay logs you can inspect in any text editor today. Every local archive is checked against its recorded SHA-256 digest during site builds.</p>
+        <!-- kajo-artifacts:start -->
+<div class="kajo-artifact-list">
+<article class="kajo-artifact-card" id="f411re-raw-logs">
+  <div class="kajo-artifact-top">
+    <div>
+      <p class="kajo-artifact-meta">ZIP archive · 19.6 KiB (20,022 bytes) · v1</p>
+      <h3>Kajo_F411RE_Raw_Logs.zip</h3>
+      <p>Exploratory direct 3.3V UART (no RS-485 transceiver) Modbus retry captures (two 60-second runs on NUCLEO-F411RE + Pico 2 W), host C replay outputs, audit JSONs, and internal SHA256SUMS.txt.</p>
+      <p class="kajo-artifact-lesson"><a class="kajo-link" href="../#f411re-showcase">Watch the 60s NUCLEO-F411RE showcase <span aria-hidden="true">→</span></a></p>
+    </div>
+    <div class="kajo-artifact-actions">
+      <a class="kajo-button" href="./f411re/v1/Kajo_F411RE_Raw_Logs.zip" download>Download <span aria-hidden="true">↓</span></a>
+    </div>
+  </div>
+  <div class="kajo-hash-row kajo-hash-row-surface">
+    <span class="kajo-hash-label">SHA-256</span>
+    <code class="kajo-hash-value kajo-hash-hex">3f85901475a697a384110a365ce85140879ed6b433222f457d5eaa6097c20d63</code>
+    <button class="kajo-copy-btn kajo-copy-btn-surface" type="button" data-copy-text="3f85901475a697a384110a365ce85140879ed6b433222f457d5eaa6097c20d63" data-copy-label="Kajo_F411RE_Raw_Logs.zip SHA-256" hidden>Copy</button>
+  </div>
+</article>
+<article class="kajo-artifact-card" id="night-light-pico-capture">
+  <div class="kajo-artifact-top">
+    <div>
+      <p class="kajo-artifact-meta">Plain-text .capture · 59.8 KiB (61,198 bytes) · v1</p>
+      <h3>Night-Light-Pico.capture</h3>
+      <p>1,751 light-sensor observations from a Raspberry Pi Pico (35 s recording, microsecond timestamps, original Forth rule &lt; 92).</p>
+      <p class="kajo-artifact-lesson"><a class="kajo-link" href="../learn/first-replay/">Used in Your first replay <span aria-hidden="true">→</span></a></p>
+    </div>
+    <div class="kajo-artifact-actions">
+      <a class="kajo-button" href="./first-replay/v1/Night-Light-Pico.capture" download>Download <span aria-hidden="true">↓</span></a>
+    </div>
+  </div>
+  <div class="kajo-hash-row kajo-hash-row-surface">
+    <span class="kajo-hash-label">SHA-256</span>
+    <code class="kajo-hash-value kajo-hash-hex">3712be60380f2399b6817fcdbddaa4fa601bc967348b665ef82720b73a65ecd3</code>
+    <button class="kajo-copy-btn kajo-copy-btn-surface" type="button" data-copy-text="3712be60380f2399b6817fcdbddaa4fa601bc967348b665ef82720b73a65ecd3" data-copy-label="Night-Light-Pico.capture SHA-256" hidden>Copy</button>
+  </div>
+</article>
+<article class="kajo-artifact-card" id="first-replay-practice-zip">
+  <div class="kajo-artifact-top">
+    <div>
+      <p class="kajo-artifact-meta">ZIP archive · 23.7 KiB (24,265 bytes) · v1</p>
+      <h3>Your-First-Replay-Practice.zip</h3>
+      <p>Offline practice pack containing the Night Light capture plus starter Forth and Rust-subset rule drafts.</p>
+      <p class="kajo-artifact-lesson"><a class="kajo-link" href="../learn/first-replay/">Practice pack for Kajo Lab 101 <span aria-hidden="true">→</span></a></p>
+    </div>
+    <div class="kajo-artifact-actions">
+      <a class="kajo-button" href="./first-replay/v1/Your-First-Replay-Practice.zip" download>Download <span aria-hidden="true">↓</span></a>
+    </div>
+  </div>
+  <div class="kajo-hash-row kajo-hash-row-surface">
+    <span class="kajo-hash-label">SHA-256</span>
+    <code class="kajo-hash-value kajo-hash-hex">0068bffeab6fd9bf740f6913239d79e6628ad231541e72e20f3e304211af2fca</code>
+    <button class="kajo-copy-btn kajo-copy-btn-surface" type="button" data-copy-text="0068bffeab6fd9bf740f6913239d79e6628ad231541e72e20f3e304211af2fca" data-copy-label="Your-First-Replay-Practice.zip SHA-256" hidden>Copy</button>
+  </div>
+</article>
+</div>
+<!-- kajo-artifacts:end -->
+      </section>
+
+      <section class="kajo-section" id="compatibility" aria-labelledby="kajo-compat-title">
+        <h2 id="kajo-compat-title">Hardware &amp; system requirements</h2>
+        <p>What is verified on physical boards today vs. reference boards currently in bring-up for ordinary C firmware capture.</p>
+        <div class="kajo-compat-grid">
+          <div class="kajo-compat-panel">
+            <h3>Reference boards</h3>
+            <div class="replay-table-wrap" role="region" aria-label="Reference board support" tabindex="0">
+              <table class="kajo-compat-table">
+                <thead>
+                  <tr><th scope="col">Board / Target</th><th scope="col">Scope</th><th scope="col">Status</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Raspberry Pi Pico</strong><small>RP2040 · USB CDC</small></td>
+                    <td>ADC / digital capture &amp; Forth / Rust-subset (<code>KAF1</code>) offline replay</td>
+                    <td><span class="kajo-chip kajo-chip-today">On bench</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Seeed XIAO ESP32-C3</strong><small>RISC-V · USB CDC</small></td>
+                    <td>On-board capture &amp; offline rule replay without hardware attached</td>
+                    <td><span class="kajo-chip kajo-chip-today">On bench</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>STM32 NUCLEO-F411RE</strong><small>Cortex-M4 · Ordinary C</small></td>
+                    <td>Exploratory direct 3.3V UART Modbus retry capture &amp; host C replay (RS-485 &amp; production acceptance still in development)</td>
+                    <td><span class="kajo-chip kajo-chip-next">Exploratory</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>STM32 NUCLEO-G474RE</strong><small>Cortex-M4 · CAN FD</small></td>
+                    <td>CAN FD bus-fault capture and offline deterministic replay</td>
+                    <td><span class="kajo-chip kajo-chip-next">In bring-up</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="kajo-compat-panel">
+            <h3>Host requirements</h3>
+            <dl class="kajo-specs kajo-dl-host-specs">
+              <div>
+                <dt>Operating system</dt>
+                <dd>Windows 10 or Windows 11 (64-bit x64). Linux and macOS packaging are not yet available.</dd>
+              </div>
+              <div>
+                <dt>Graphics</dt>
+                <dd>Direct3D 11-capable GPU recommended for the 3D circuit Workbench.</dd>
+              </div>
+              <div>
+                <dt>Board interface</dt>
+                <dd>Standard USB data cable (USB CDC serial). No external logic analyzer required for supported boards.</dd>
+              </div>
+              <div>
+                <dt>Network</dt>
+                <dd>None required. Kajo Lab runs 100% offline with no login and no telemetry.</dd>
+              </div>
+              <div>
+                <dt>Licence</dt>
+                <dd>Project-wide licence and pricing are being finalized ahead of the first public preview release.</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <section class="kajo-section" id="changelog" aria-labelledby="kajo-ledger-title">
+        <h2 id="kajo-ledger-title">Release ledger</h2>
+        <p>Verified builds, capture packs, and packaging milestones.</p>
+        <!-- kajo-changelog:start -->
+<ol class="kajo-ledger" role="list">
+<li><div class="kajo-ledger-meta"><span class="kajo-ledger-ver">NUCLEO-F411RE UART bench evidence v1</span><span class="kajo-ledger-date">2026-12-07 · <code>6fbd02d</code></span></div><p>Published two exploratory direct 3.3V UART 60-second ordinary-C Modbus timeout/retry captures (fault 8.65 ms vs. corrected 250.0 ms, CRC-valid recovery frame 01 01 01 AA D1 F7) with host C replay outputs and Kajo Lab importer preview.</p></li>
+<li><div class="kajo-ledger-meta"><span class="kajo-ledger-ver">Windows x64 preview (in preparation)</span><span class="kajo-ledger-date">2026-12-06 · <code>8e0ca7c</code></span></div><p>Compare mismatch diffing (#425 / #430 A/B timing delta), Forth VM &amp; Rust-subset (KAF1) instruction stepping, and native GPU 3D Pico Workbench captured on Windows x64. Self-contained portable ZIP packaging in progress.</p></li>
+<li><div class="kajo-ledger-meta"><span class="kajo-ledger-ver">Pico sample captures v1</span><span class="kajo-ledger-date">2026-11-26 · <code>first-replay/v1</code></span></div><p>Published SHA-256-pinned Night-Light-Pico.capture (1,751 observations) and Your-First-Replay-Practice.zip for offline inspection and browser replay parity.</p></li>
+</ol>
+<!-- kajo-changelog:end -->
+      </section>
+    </div>
+
+    <section class="kajo-access-band" id="preview-access" aria-labelledby="kajo-dl-access-title">
+      <div class="shell kajo-access-inner">
+        <div>
+          <p class="kajo-eyebrow">EARLY ACCESS · WINDOWS X64 ZIP</p>
+          <h2 id="kajo-dl-access-title">Get the first<br><em>preview build.</em></h2>
+        </div>
+        <div class="kajo-access-right">
+          <p>Request the first standalone Windows x64 portable ZIP as soon as packaging wraps, or tell us which STM32, C, or CAN FD target you want to replay offline.</p>
+          <div class="kajo-actions">
+            <a class="button-light" href="mailto:hello@mothandgravel.com?subject=Kajo%20Lab%20Windows%20x64%20preview%20download&amp;body=Hi%20Moth%20%26%20Gravel%2C%0A%0APlease%20send%20me%20the%20first%20Kajo%20Lab%20Windows%20x64%20portable%20ZIP%20preview.%0A%0ATarget%20board%20%2F%20MCU%3A%20%0AWorkflow%20or%20bus%20of%20interest%3A%20">Email hello@mothandgravel.com <span aria-hidden="true">↗</span></a>
+            <button class="copy-mail" type="button" data-copy-email hidden>Copy<span class="visually-hidden"> email address</span></button>
+          </div>
+          <div class="kajo-access-links">
+            <a class="kajo-access-discord" href="https://discord.gg/hNbZRG3PnV" target="_blank" rel="noopener noreferrer">Discuss on Discord <span aria-hidden="true">↗</span></a>
+            <a class="kajo-access-discord" href="https://github.com/mothandgravel/.github/issues/new?template=signal.yml" target="_blank" rel="noopener noreferrer">Open a public GitHub issue <span aria-hidden="true">↗</span></a>
+          </div>
+          <p class="kajo-access-next">What happens next: we read every note personally and email you the direct portable ZIP link and SHA-256 digest as soon as v0.1 preview packaging is ready.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner"><a class="footer-brand" href="../../">MOTH <span>&amp;</span> GRAVEL <small>INDEPENDENT WORKS</small></a><p class="footer-mail"><a href="mailto:hello@mothandgravel.com?subject=Kajo%20Lab%20Downloads">hello@mothandgravel.com</a><button class="copy-mail" type="button" data-copy-email hidden>Copy<span class="visually-hidden"> email address</span></button></p>
+    <!-- shared-business:start -->
+<div class="footer-business shell" lang="en">
+  <p>Based in Finland. We work with teams here and abroad, with calls and documentation in English and Finnish.</p>
+  <p>B2B invoicing through <span>Kissamos Trade Goods</span> (<span><span lang="fi">Y-tunnus</span> 2929371-6</span>). NDA ready.</p>
+</div>
+<!-- shared-business:end -->
+    <div class="footer-end mono"><span>© <span id="year">2026</span> MOTH &amp; GRAVEL</span><span>DRAWN TO LIGHT. BUILT FOR ROUGH GROUND.</span><a href="https://github.com/mothandgravel" target="_blank" rel="noopener noreferrer">GITHUB ↗</a><a href="#top">BACK TO TOP ↑</a></div></div>
+    <!-- shared-footer:start -->
+<nav class="shared-footer-nav shell" aria-label="Explore the studio"><a href="../" aria-current="location">Kajo Lab</a><a href="../../specimens/">Specimens</a><a href="../../notes/">Field notes</a><a href="../../investigations/">Investigations</a><a href="../../services/">Services</a><a href="../../#contact">Contact</a></nav>
+<!-- shared-footer:end -->
+  </footer>
+</body>
+</html>

@@ -11,6 +11,7 @@ from datetime import datetime, timezone
 import xml.etree.ElementTree as ET
 from build_discovery import build as build_discovery
 from build_home_styles import build as build_home_styles
+from build_kajo_downloads import build as build_kajo_downloads
 from build_wayfinding import build as build_wayfinding
 from build_audio import build as build_audio
 from urllib.parse import urlsplit, urljoin
@@ -274,6 +275,7 @@ if __name__ == '__main__':
     parser.add_argument('--check', action='store_true')
     check = parser.parse_args().check
     build(check)
+    build_kajo_downloads(check)
     build_wayfinding(check)
     build_discovery(check)
     build_home_styles(check)

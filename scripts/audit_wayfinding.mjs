@@ -67,7 +67,7 @@ try {
       results.push({path,fallback});await page.close();
     }
   }
-  for(const path of ['/kajo/','/specimens/maintenance-acceptance/tnt/','/specimens/coastal-watch/radar-replay/']) for(const theme of ['night','afterlight']) {
+  for(const path of ['/kajo/','/kajo/downloads/','/specimens/maintenance-acceptance/tnt/','/specimens/coastal-watch/radar-replay/']) for(const theme of ['night','afterlight']) {
     const page=await browser.newPage({viewport:{width:375,height:850},reducedMotion:'reduce'});
     await page.addInitScript(t=>localStorage.setItem('moth-and-gravel-theme',t),theme);
     await page.goto(origin+path,{waitUntil:'networkidle'});
