@@ -473,7 +473,7 @@ def main() -> int:
             studio = next(n for n in graph if 'Organization' in types(n))
             check(studio.get('email') == 'hello@mothandgravel.com' and studio['contactPoint']['email'] == studio['email'],
                   f'{file.name}: studio enquiry address missing')
-            check(studio['name'] == 'Moth & Gravel' and studio['founder']['name'] == 'Perttu' and studio['founder'].get('alternateName') == 'slideep',
+            check(studio['name'] == 'Moth & Gravel' and studio['founder']['name'] == 'Perttu Sliden' and studio['founder'].get('alternateName') == 'slideep',
                   f'{file.name}: public studio identity disagrees with visible copy')
             check(studio['location']['name'] == 'Finland', f'{file.name}: public location differs')
             # A street address or LocalBusiness classification needs verification first.
@@ -497,7 +497,7 @@ def main() -> int:
                       'Machine-readable collection differs from the published archive')
         except (ValueError, KeyError, StopIteration, AttributeError) as error:
             check(False, f'{file.name}: invalid discovery graph ({error})')
-    check('class="studio-copy"' in html and 'Perttu (slideep) in Finland' in html,
+    check('class="studio-copy"' in html and 'Perttu Sliden (slideep) in Finland' in html,
           'Machine identity must be backed by the visible studio bio and location')
     for route in ('questions', 'workbench', 'workbench/return'):
         path = ROOT / route / 'index.html'

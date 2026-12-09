@@ -67,13 +67,13 @@ def link(item, page):
 
 
 def primary_nav(page, nav, layout=''):
-    items = list(nav['routes'])
+    items = [*nav['routes'][:3], nav['services'], nav['routes'][3]]
     return f'<nav class="collection-nav{layout}" aria-label="Primary" lang="en">{"".join(link(item, page) for item in items)}</nav>'
 
 
 def footer_business(layout=''):
     return f'''<div class="footer-business{layout}" lang="en">
-  <p>Based in Finland. We work with teams here and abroad, with calls and documentation in English and Finnish.</p>
+  <p>Based in Finland. I work with teams here and abroad, with calls and documentation in English and Finnish.</p>
   <p>B2B invoicing through <span>Kissamos Trade Goods</span> (<span><span lang="fi">Y-tunnus</span> 2929371-6</span>). NDA ready.</p>
 </div>'''
 

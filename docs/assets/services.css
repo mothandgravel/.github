@@ -42,7 +42,7 @@
   color: var(--ink);
   font: 900 clamp(2.25rem, 5.2vw, 5.5rem)/.99 var(--sans);
   font-stretch: condensed;
-  letter-spacing: -.05em;
+  letter-spacing: -.025em;
   overflow-wrap: anywhere;
 }
 
@@ -92,9 +92,12 @@
 }
 
 .service-actions .line-link,
-.service-card .line-link {
+.service-card .line-link,
+.service-profile-links .line-link {
   display: inline-flex;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 0 6px;
   min-height: 44px;
   border: 0;
   padding-bottom: 0;
@@ -102,8 +105,15 @@
   text-underline-offset: 5px;
 }
 
+.service-actions .line-link span,
+.service-card .line-link span,
+.service-profile-links .line-link span {
+  padding-left: 4px;
+}
+
 .service-actions .line-link:hover,
-.service-card .line-link:hover {
+.service-card .line-link:hover,
+.service-profile-links .line-link:hover {
   color: var(--ink);
 }
 
@@ -286,10 +296,94 @@
   color: var(--ink);
 }
 
+.service-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 32px;
+  margin-bottom: 24px;
+}
+
+.service-section-head h2 {
+  margin: 0;
+}
+
+.service-section-head p {
+  margin: 0;
+  max-width: 48ch;
+  color: var(--secondary);
+}
+
+.service-track {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  padding: 1px;
+  background: var(--line);
+}
+
+.track-item {
+  padding: clamp(18px, 2.6vw, 30px);
+  background: var(--surface);
+}
+
+.track-meta {
+  margin: 0 0 10px;
+  color: var(--gold-bright);
+  letter-spacing: .07em;
+}
+
+.track-item h3 {
+  margin: 0 0 10px;
+  color: var(--ink);
+  font: 400 clamp(1.25rem, 1.7vw, 1.6rem)/1.15 var(--serif);
+}
+
+.track-item p:last-child {
+  margin: 0;
+  color: var(--secondary);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.service-offer-lead {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.service-offer-lead h2 {
+  margin: 0;
+}
+
+.service-steps-list {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 18px 0 0;
+  border-top: 1px solid var(--line);
+  display: grid;
+  gap: 10px;
+  color: var(--secondary);
+  letter-spacing: .02em;
+}
+
+.service-steps-list strong {
+  color: var(--ink);
+}
+
+.service-profile-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 24px;
+  margin-bottom: 0;
+}
+
 @media (max-width: 900px) {
   .service-hero,
   .service-scope,
-  .service-offer {
+  .service-offer,
+  .service-track {
     grid-template-columns: 1fr;
   }
 

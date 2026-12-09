@@ -181,5 +181,43 @@
     if (disclosure?.open) closeMenu(navigation.contains(document.activeElement));
   });
 
+  document.querySelectorAll("[data-showcase]").forEach(showcase => {
+    const group = showcase.querySelector("[data-showcase-tabs]");
+    const img = showcase.querySelector("[data-showcase-img]");
+    const title = showcase.querySelector("[data-showcase-title]");
+    const caption = showcase.querySelector("[data-showcase-caption]");
+    if (!group || !img) return;
+    const buttons = [...group.querySelectorAll("button[data-src]")];
+    if (buttons.length < 2) return;
+    group.hidden = false;
+    // Warm inactive capture frames in the background so switching tabs feels instantaneous.
+    buttons.forEach(button => {
+      const preloadSrc = button.getAttribute("data-src");
+      if (preloadSrc && button.getAttribute("aria-pressed") !== "true") {
+        const warm = new Image();
+        warm.decoding = "async";
+        warm.src = preloadSrc;
+      }
+      button.addEventListener("click", () => {
+        if (button.getAttribute("aria-pressed") === "true") return;
+        buttons.forEach(item => item.setAttribute("aria-pressed", String(item === button)));
+        const src = button.getAttribute("data-src");
+        const alt = button.getAttribute("data-alt") || "";
+        const nextTitle = button.getAttribute("data-title") || "";
+        const lead = button.getAttribute("data-caption-lead") || "";
+        const body = button.getAttribute("data-caption-body") || "";
+        if (src) img.src = src;
+        img.alt = alt;
+        if (title && nextTitle) title.textContent = nextTitle;
+        if (caption && (lead || body)) {
+          const strong = document.createElement("strong");
+          strong.textContent = lead;
+          caption.replaceChildren(strong, document.createTextNode(lead && body ? " " + body : body));
+        }
+        say("Preview switched to " + button.textContent.trim() + ".");
+      });
+    });
+  });
+
   document.getElementById("year")?.replaceChildren(document.createTextNode(String(new Date().getFullYear())));
 })();

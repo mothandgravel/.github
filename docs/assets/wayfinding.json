@@ -3,7 +3,7 @@
   "routes": [
     {"label":"Kajo Lab","href":"/kajo/","hint":"Offline hardware capture and deterministic rule replay."},
     {"label":"Specimens","href":"/specimens/","hint":"Working pieces you can look into."},
-    {"label":"Field notes","href":"/notes/","hint":"What we noticed while making. Read or listen."},
+    {"label":"Field notes","href":"/notes/","hint":"What I noticed while making. Read or listen."},
     {"label":"Contact","href":"/#contact","hint":"Preview access, hardware questions, or studio enquiries."}
   ],
   "highlights": [],

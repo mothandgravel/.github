@@ -240,15 +240,15 @@ try {
     assert(report.heroHeading.y - report.header.height < 230, viewport.name + ': hero statement is pushed down');
     assert(report.heroActions.y + report.heroActions.height <= viewport.height, viewport.name + ': hero actions fall below the initial viewport');
     assert(await page.locator('.hero-actions a').count() === 2, viewport.name + ': expected two hero actions');
-    const moth = report.heroImage;
-    assert(moth?.width > 0, viewport.name + ': hero moth is missing');
-    if (moth) {
-      const clearsActions = viewport.width > 900
-        ? moth.x >= report.heroActions.x + report.heroActions.width
-        : moth.y >= report.heroActions.y + report.heroActions.height;
-      assert(clearsActions, viewport.name + ': moth overlaps the hero actions');
+    const showcase = report.heroImage;
+    assert(showcase?.width > 0, viewport.name + ': hero showcase is missing');
+    if (showcase) {
+      assert(showcase.y >= report.heroActions.y + report.heroActions.height - 2,
+        viewport.name + ': hero showcase overlaps the hero actions');
+      assert(showcase.y < viewport.height,
+        viewport.name + ': hero showcase falls completely below the initial viewport');
     }
-    assert(await page.locator('#studio .studio-portrait img').count() === 1,
+    assert(await page.locator('#studio .studio-portrait img:not([aria-hidden="true"])').count() === 1,
       viewport.name + ': the studio introduction is missing its portrait');
     for (const section of ['studio', 'contact']) {
       assert(await page.locator(`#${section}-title`).evaluate(el => el.scrollWidth <= el.clientWidth + 2),
@@ -279,10 +279,31 @@ try {
     }
     assert(report.heroHeading?.height > 40 && report.heroAction,
       `${viewport.name}: headline or primary CTA is missing`);
-    assert(report.heroHeading && report.heroAction && 
-      report.heroHeading.y + report.heroHeading.height < report.heroAction.y,
-      `${viewport.name}: hero heading overlaps its action`);
+    assert(report.heroHeading && report.heroAction && (
+      report.heroHeading.y + report.heroHeading.height <= report.heroAction.y + 2 ||
+      report.heroAction.x >= report.heroHeading.x + report.heroHeading.width - 2
+    ), `${viewport.name}: hero heading overlaps its action`);
     assert(errors.length === 0, `${viewport.name}: browser errors: ${errors.join("; ")}`);
+
+    if (viewport.name === "wide-desktop") {
+      const stepTab = page.locator('[data-showcase-tabs] button', { hasText: 'Step VM' });
+      const compareTab = page.locator('[data-showcase-tabs] button', { hasText: 'Compare trace' });
+      assert(await stepTab.isVisible(), 'wide-desktop: showcase switcher missing');
+      await stepTab.click();
+      await page.waitForFunction(() => {
+        const img = document.querySelector('[data-showcase-img]');
+        return img && img.src.includes('night-light-step.webp') && img.complete && img.naturalWidth > 0;
+      });
+      assert(await stepTab.getAttribute('aria-pressed') === 'true', 'wide-desktop: Step VM tab not pressed');
+      assert(await compareTab.getAttribute('aria-pressed') === 'false', 'wide-desktop: Compare tab remained pressed');
+      assert((await page.locator('[data-showcase-caption]').textContent()).includes('Step VM:'),
+        'wide-desktop: showcase caption did not update');
+      await compareTab.click();
+      await page.waitForFunction(() => {
+        const img = document.querySelector('[data-showcase-img]');
+        return img && img.src.includes('night-light-compare.webp') && img.complete && img.naturalWidth > 0;
+      });
+    }
 
     await inspectKajoSpotlight(page, viewport.name + " night");
     await inspectSpecimens(page, viewport.name + " night", "night", viewport.width);

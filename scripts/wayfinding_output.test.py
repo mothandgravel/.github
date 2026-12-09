@@ -36,10 +36,10 @@ class Wayfinding(unittest.TestCase):
 
     def test_primary_order_and_business_footer_on_every_page(self):
         domain = 'https://mothandgravel.com'
-        destinations = ['/kajo/', '/specimens/', '/notes/', '/#contact']
-        labels = ['Kajo Lab', 'Specimens', 'Field notes', 'Contact']
+        destinations = ['/kajo/', '/specimens/', '/notes/', '/services/', '/#contact']
+        labels = ['Kajo Lab', 'Specimens', 'Field notes', 'Services', 'Contact']
         details = [
-            'Based in Finland. We work with teams here and abroad, with calls and documentation in English and Finnish.',
+            'Based in Finland. I work with teams here and abroad, with calls and documentation in English and Finnish.',
             'B2B invoicing through Kissamos Trade Goods (Y-tunnus 2929371-6). NDA ready.',
         ]
         for page in site_pages():

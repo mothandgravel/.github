@@ -1320,8 +1320,9 @@ main.shell>.collection-context{width:100%}
   .shared-header .collection-nav {
     display:flex;
     justify-content:space-between;
-    gap:0 10px;
+    gap:0 6px;
   }
+  .shared-header .collection-nav a {font-size:11.5px}
 }
 
 .shared-header .studio-sheet .nav-sheet-heading .mono{color:#70542b;font-size:12px}
