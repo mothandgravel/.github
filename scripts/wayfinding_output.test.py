@@ -40,7 +40,7 @@ class Wayfinding(unittest.TestCase):
         labels = ['Kajo Lab', 'Specimens', 'Field notes', 'Services', 'Contact']
         details = [
             'Based in Finland. I work with teams here and abroad, with calls and documentation in English and Finnish.',
-            'B2B invoicing through Kissamos Trade Goods (Y-tunnus 2929371-6). NDA ready.',
+            'Independent studio Moth &amp; Gravel (Finland). Available for new B2B engagements from Jan 2027. NDA ready.',
         ]
         for page in site_pages():
             route = page.relative_to(ROOT).as_posix()
@@ -56,7 +56,7 @@ class Wayfinding(unittest.TestCase):
                 business = footer.split('<!-- shared-business:start -->')[1].split('<!-- shared-business:end -->')[0]
                 self.assertEqual([re.sub(r'<[^>]+>', '', line) for line in re.findall(r'<p>(.*?)</p>', business)],
                                  details)
-                self.assertEqual(text.count('B2B invoicing through '), 1)
+                self.assertEqual(text.count('Independent studio <span>Moth &amp; Gravel</span>'), 1)
 
     def test_generated_slots_have_no_drift(self):
         build(check=True)
