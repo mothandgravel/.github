@@ -20,6 +20,21 @@ class Links(HTMLParser):
 
 
 class Wayfinding(unittest.TestCase):
+    def test_consulting_routes(self):
+        services = (ROOT / 'services/index.html').read_text()
+        brief = (ROOT / 'questions/index.html').read_text()
+        for section in ('first-engagement', 'join-team', 'track-record'):
+            self.assertEqual(services.count(f'id="{section}"'), 1)
+            self.assertIn('#' + section, Links(services).links)
+        self.assertIn('../services/#join-team', Links(brief).links)
+        self.assertLess(brief.index('id="brief-boundary"'), brief.index('<input'))
+        team = services.split('id="join-team"', 1)[1].split('</section>', 1)[0]
+        self.assertIn('../cv/Perttu_Sliden_CV.pdf', Links(team).links)
+        self.assertTrue(any(link.startswith('mailto:') for link in Links(team).links))
+        self.assertTrue((ROOT / 'cv/Perttu_Sliden_CV.pdf').read_bytes().startswith(b'%PDF'))
+        for page in (services, brief, (ROOT / 'index.html').read_text()):
+            self.assertNotRegex(page, r'(?i)available (?:from )?Jan(?:uary)? (?:10, )?2027|100% allocation')
+
     def test_all_pages_use_the_same_real_destinations(self):
         registry = json.loads((ROOT / 'assets/wayfinding.json').read_text())
         expected = {x['href'] for group in ('routes', 'highlights', 'shortcuts', 'studio') for x in registry[group]}
@@ -40,7 +55,7 @@ class Wayfinding(unittest.TestCase):
         labels = ['Kajo Lab', 'Specimens', 'Field notes', 'Services', 'Contact']
         details = [
             'Based in Finland. I work with teams here and abroad, with calls and documentation in English and Finnish.',
-            'Independent studio Moth &amp; Gravel (Finland). Available for new B2B engagements from Jan 2027. NDA ready.',
+            'Independent studio Moth &amp; Gravel (Finland). For B2B work, we agree on scope, timing and confidentiality before starting.',
         ]
         for page in site_pages():
             route = page.relative_to(ROOT).as_posix()

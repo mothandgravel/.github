@@ -74,7 +74,7 @@ def primary_nav(page, nav, layout=''):
 def footer_business(layout=''):
     return f'''<div class="footer-business{layout}" lang="en">
   <p>Based in Finland. I work with teams here and abroad, with calls and documentation in English and Finnish.</p>
-  <p>Independent studio <span>Moth &amp; Gravel</span> (Finland). Available for new B2B engagements from Jan 2027. NDA ready.</p>
+  <p>Independent studio <span>Moth &amp; Gravel</span> (Finland). For B2B work, we agree on scope, timing and confidentiality before starting.</p>
 </div>'''
 
 

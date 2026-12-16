@@ -1344,3 +1344,11 @@ main.shell>.collection-context{width:100%}
 .work-card>.thread-context a{border-left:0;border-top:1px solid var(--line-soft);padding:10px 0 0}
 @media(max-width:900px){.thread-context{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.thread-context-title{grid-column:1/-1}.thread-context .thread-context-back{border-left:0;padding-left:0}}
 @media(max-width:660px){.thread-context{grid-template-columns:minmax(0,1fr);gap:10px;padding:14px 0}.thread-context a{border-left:0;border-top:1px solid var(--line-soft);padding:10px 0 0}.work-card>.thread-context{padding:16px 20px}}
+
+@media (max-width: 390px) {
+  .shared-header .header-inner { width: calc(100% - 24px); margin-inline: 12px; grid-template-columns: minmax(0,1fr) auto auto auto; }
+  .shared-header .collection-nav { min-width: 0; gap: 4px; }
+  .shared-header .collection-nav a { white-space: normal; text-align: center; }
+  .shared-header .brand-type { max-width: 54px; }
+  .shared-header .light-switch { min-width: 0; width: 44px; }
+}
