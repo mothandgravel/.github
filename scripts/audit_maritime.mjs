@@ -79,7 +79,7 @@ try {
     if (await noScript.locator('h1').count() !== 1 || await noScript.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)) fail(target.name, 'unreadable without JavaScript');
   }
   await noScript.goto(origin + '/', { waitUntil: 'load' });
-  await noScript.locator('#work .section-lead a[href="./specimens/"]').click();
+  await noScript.locator('#work a[href="./specimens/"]').click();
   await noScript.locator('#specimen-006 a.specimen-open').click();
   if (new URL(noScript.url()).pathname !== '/specimens/maritime-study/') fail('home', 'collection does not reach the maritime study');
   await noScript.close();

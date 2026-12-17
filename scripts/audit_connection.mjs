@@ -116,7 +116,7 @@ try {
   }
   const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
   await page.goto(origin, { waitUntil: 'networkidle' });
-  await page.locator('#work .section-lead a[href="./specimens/"]').click();
+  await page.locator('#work a[href="./specimens/"]').click();
   assert(new URL(page.url()).pathname === '/specimens/', 'Homepage reaches the specimen collection');
   await page.locator('#specimen-004').getByRole('link', {
     name: 'The connection came back. Did the picture?', exact: true,

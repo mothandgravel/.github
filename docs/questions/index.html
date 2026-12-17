@@ -28,7 +28,7 @@
   <script type="module" src="../assets/brief-builder.mjs"></script>
   <title>Shape a brief — Moth &amp; Gravel</title>
 <!-- discovery:start -->
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://mothandgravel.com/#studio","name":"Moth & Gravel","url":"https://mothandgravel.com/","description":"An independent software studio in Finland building Kajo Lab and inspectable software for connected hardware, telemetry, and developer tools.","logo":"https://mothandgravel.com/assets/nav-mark.svg","image":"https://mothandgravel.com/assets/social-cover.png","email":"hello@mothandgravel.com","contactPoint":{"@type":"ContactPoint","contactType":"new enquiries","email":"hello@mothandgravel.com","availableLanguage":["en"],"url":"https://mothandgravel.com/#contact"},"knowsAbout":["Software architecture","Cloud platforms","Mobile applications","AI-assisted engineering","Hardware capture","Deterministic replay","Embedded tooling","Interface design","Connected devices","Telemetry"],"location":{"@type":"Place","name":"Finland"},"founder":{"@type":"Person","name":"Perttu Sliden","alternateName":"slideep"},"sameAs":["https://github.com/mothandgravel"]},{"@type":"WebSite","@id":"https://mothandgravel.com/#website","url":"https://mothandgravel.com/","name":"Moth & Gravel","inLanguage":"en","publisher":{"@id":"https://mothandgravel.com/#studio"}},{"@type":"WebPage","@id":"https://mothandgravel.com/questions/#page","url":"https://mothandgravel.com/questions/","name":"Shape a brief — Moth & Gravel","inLanguage":"en","isPartOf":{"@id":"https://mothandgravel.com/#website"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Moth & Gravel","item":"https://mothandgravel.com/"},{"@type":"ListItem","position":2,"name":"Shape a brief","item":"https://mothandgravel.com/questions/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://mothandgravel.com/#studio","name":"Moth & Gravel","url":"https://mothandgravel.com/","description":"An independent software studio in Finland building Kajo Lab and inspectable software for connected hardware, telemetry, and developer tools.","logo":"https://mothandgravel.com/assets/nav-mark.svg","image":"https://mothandgravel.com/assets/social-cover.png","email":"hello@mothandgravel.com","contactPoint":{"@type":"ContactPoint","contactType":"new enquiries","email":"hello@mothandgravel.com","availableLanguage":["en"],"url":"https://mothandgravel.com/#contact"},"knowsAbout":["AI & systems architecture","Agentic engineering","Cloud platforms","Mobile applications","Hardware capture","Deterministic replay","Embedded tooling","Interface design","Connected devices","Telemetry"],"location":{"@type":"Place","name":"Finland"},"founder":{"@type":"Person","name":"Perttu Sliden","alternateName":"slideep"},"sameAs":["https://github.com/mothandgravel"]},{"@type":"WebSite","@id":"https://mothandgravel.com/#website","url":"https://mothandgravel.com/","name":"Moth & Gravel","inLanguage":"en","publisher":{"@id":"https://mothandgravel.com/#studio"}},{"@type":"WebPage","@id":"https://mothandgravel.com/questions/#page","url":"https://mothandgravel.com/questions/","name":"Shape a brief — Moth & Gravel","inLanguage":"en","isPartOf":{"@id":"https://mothandgravel.com/#website"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Moth & Gravel","item":"https://mothandgravel.com/"},{"@type":"ListItem","position":2,"name":"Shape a brief","item":"https://mothandgravel.com/questions/"}]}]}</script>
 <!-- discovery:end -->
 <script>(()=>{let t;try{t=localStorage.getItem("moth-and-gravel-theme")}catch(_){}const d=document.documentElement,c=t==="afterlight"||t==="night"?t:"system";d.dataset.themeChoice=c;d.dataset.theme=c!=="system"?c:matchMedia("(prefers-color-scheme: light)").matches?"afterlight":"night"})()</script>
 </head>
@@ -47,10 +47,11 @@
   <main id="main" class="journey-main shell">
 
     <div class="journey-top mono"><a href="../#contact">Back to the studio ↗</a></div>
-    <div class="journey-heading"><h1>Shape a <em>brief.</em></h1><p>Choose what fits, add your own words, or <a href="#brief-heading">go straight to the brief</a>. Every step is optional.</p></div>
+    <div class="journey-heading"><h1>Shape a <em>brief.</em></h1><p>Choose what fits, add your own words, or <a href="#brief-heading">go straight to the brief</a>. Every step is optional. For a team role, <a href="../services/#join-team">contact me directly</a>.</p></div>
     <aside class="journey-thread" id="signals-context" tabindex="-1" aria-labelledby="signals-context-title"><div class="thread-arrival-heading"><p class="mono">FROM THREAD 01</p><h2 id="signals-context-title">Start with one moment.</h2><p class="thread-arrival-name">Something happened. I can’t tell what.</p></div><div class="thread-arrival-prompts"><ol><li>What did the surface say?</li><li>What could the person actually know?</li><li>What did they try next?</li></ol><p>Use whichever question helps. These prompts stay out of your brief.</p><div class="thread-arrival-actions"><a href="#loose-end">Write your version below ↓</a><a href="../threads/something-happened/#your-question">Back to the thread ↗</a></div></div></aside>
     <section class="question-sheet brief-builder" id="loose-end" aria-label="Shape your brief">
       <div class="brief-controls">
+        <p class="brief-description" id="brief-boundary"><strong>Before you write</strong> · Use a fictional or anonymised example. Leave out names, credentials, customer records and confidential code.</p>
         <nav class="brief-steps" id="journey-controls" aria-label="Brief steps" hidden>
           <button type="button" data-brief-step="0">1. Domain</button>
           <button type="button" data-brief-step="1">2. Friction</button>
@@ -108,9 +109,9 @@
       </div>
       <section class="brief-output" aria-labelledby="brief-heading">
         <h2 id="brief-heading" tabindex="-1">Your brief</h2>
-        <p class="brief-description" id="brief-help">Edit this text before sending or keeping it. Changes to the steps update the brief as you go.</p>
+        <p class="brief-description" id="brief-help">Remove names, credentials and confidential details before sharing. Changes to the steps update the brief as you go.</p>
         <label class="visually-hidden" for="brief-text">Editable brief</label>
-        <textarea id="brief-text" rows="9" maxlength="24000" aria-describedby="brief-help" placeholder="Your answers will appear here. You can write here directly."></textarea>
+        <textarea id="brief-text" rows="9" maxlength="24000" aria-describedby="brief-help brief-boundary" placeholder="Your answers will appear here. You can write here directly."></textarea>
         <p id="brief-fallback" class="brief-description">With the steps unavailable, write the brief directly, then copy it into your email.</p>
         <div class="journey-actions brief-delivery">
           <a class="button button-brass" id="send-brief" href="mailto:hello@mothandgravel.com?subject=A%20brief%20for%20Moth%20%26%20Gravel">Send via email <span aria-hidden="true">↗</span></a>
@@ -135,7 +136,7 @@
   <footer class="shell journey-footer"><a href="../">Moth &amp; Gravel / Independent works</a><p class="footer-mail"><a href="mailto:hello@mothandgravel.com?subject=Hello%2C%20Moth%20%26%20Gravel">hello@mothandgravel.com</a><button class="copy-mail" type="button" data-copy-email hidden>Copy<span class="visually-hidden"> email address</span></button></p><span class="mono">DRAWN TO LIGHT. BUILT FOR ROUGH GROUND.</span><!-- shared-business:start -->
 <div class="footer-business shell" lang="en">
   <p>Based in Finland. I work with teams here and abroad, with calls and documentation in English and Finnish.</p>
-  <p>Independent studio <span>Moth &amp; Gravel</span> (Finland). Available for new B2B engagements from Jan 2027. NDA ready.</p>
+  <p>Independent studio <span>Moth &amp; Gravel</span> (Finland). For B2B work, we agree on scope, timing and confidentiality before starting.</p>
 </div>
 <!-- shared-business:end -->
 <!-- shared-footer:start -->
