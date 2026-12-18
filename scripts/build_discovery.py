@@ -38,6 +38,7 @@ def build(check=False):
                'name': 'Moth & Gravel', 'inLanguage': 'en',
                'publisher': {'@id': organization['@id']}}
     services = DOMAIN + 'services/'
+    services_fi = services + 'fi/'
     telemetry_service = services + 'telemetry-interface-design/'
     kajo = DOMAIN + 'kajo/'
     pages = [(ROOT / 'docs/index.html', DOMAIN, 'Moth & Gravel — Independent Software & Kajo Lab', None),
@@ -52,6 +53,7 @@ def build(check=False):
              (ROOT / 'docs/kajo/learn/rust-source-to-kaf1/index.html', kajo + 'learn/rust-source-to-kaf1/', 'From Rust Source to KAF1', None),
              (ROOT / 'docs/live-bench/index.html', DOMAIN + 'live-bench/', 'Live Bench | Moth & Gravel', None),
              (ROOT / 'docs/services/index.html', services, 'Software & Systems Architecture | Moth & Gravel', None),
+             (ROOT / 'docs/services/fi/index.html', services_fi, 'Ohjelmisto- ja järjestelmäarkkitehtuuri | Moth & Gravel', None),
              (ROOT / 'docs/services/telemetry-interface-design/index.html', telemetry_service,
               'Operator Interface & Telemetry Dashboard Design | Moth & Gravel', None),
              (ROOT / 'docs/specimens/index.html', DOMAIN + 'specimens/', 'Specimens — Moth & Gravel', None),
@@ -180,6 +182,38 @@ def build(check=False):
                                     '@type': 'Service',
                                     'name': 'Bring an architect into your team (B2B)',
                                     'url': services + '#join-team',
+                                }},
+                            ],
+                        },
+                    }
+                    page['mainEntity'] = {'@id': service['@id']}
+                    graph.append(service)
+                elif url == services_fi:
+                    crumbs.append(('Suomeksi', services_fi))
+                    service = {
+                        '@type': 'Service', '@id': services_fi + '#service', 'url': services_fi,
+                        'name': 'Ohjelmisto- ja järjestelmäarkkitehtuuri',
+                        'serviceType': 'Ohjelmisto- ja järjestelmäarkkitehtuuri',
+                        'description': 'Vikojen juurisyyanalyysit, pilvi- ja taustajärjestelmien arkkitehtuuri (.NET, Python, TypeScript/React, Flutter, Google Cloud, Azure) sekä kytkettyjen laitteiden telemetriakäyttöliittymät.',
+                        'provider': {'@id': organization['@id']},
+                        'areaServed': [
+                            {'@type': 'Country', 'name': 'Finland'},
+                            {'@type': 'Place', 'name': 'Europe'},
+                        ],
+                        'availableLanguage': ['fi', 'en'],
+                        'hasOfferCatalog': {
+                            '@type': 'OfferCatalog',
+                            'name': 'Arkkitehtuuripalvelut',
+                            'itemListElement': [
+                                {'@type': 'Offer', 'itemOffered': {
+                                    '@type': 'Service',
+                                    'name': 'Selvitä yksi vika (1–2 viikon kiinteärajainen vikaselvitys)',
+                                    'url': services_fi + '#first-engagement',
+                                }},
+                                {'@type': 'Offer', 'itemOffered': {
+                                    '@type': 'Service',
+                                    'name': 'Arkkitehti osaksi tiimiänne (B2B)',
+                                    'url': services_fi + '#join-team',
                                 }},
                             ],
                         },

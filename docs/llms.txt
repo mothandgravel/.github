@@ -6,6 +6,7 @@
 
 - [Studio Home](https://mothandgravel.com/): Kajo Lab, interactive specimens, field notes, and studio ethos.
 - [Services — Software & Systems Architecture](https://mothandgravel.com/services/): 1–2 week Failure Reviews and B2B Architect-in-Your-Team engagements (English & Finnish, remote first / Helsinki region by arrangement).
+- [Palvelut — Ohjelmisto- ja järjestelmäarkkitehtuuri (FI)](https://mothandgravel.com/services/fi/): Suomenkielinen palvelusivu (vikaselvitykset ja arkkitehti tiimiinne, B2B).
 - [Operator Interface & Telemetry Dashboard Design](https://mothandgravel.com/services/telemetry-interface-design/): Dedicated telemetry and operator-interface architecture practice.
 - [Kajo Lab](https://mothandgravel.com/kajo/): Offline hardware capture, 3D circuit workbench, and deterministic rule-replay instrument (Windows preview in preparation).
 - [Interactive Specimens](https://mothandgravel.com/specimens/): Working browser specimens including Field Power, Coastal Watch, and Maintenance Acceptance.

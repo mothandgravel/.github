@@ -2,6 +2,28 @@
   padding-block: clamp(24px, 3vw, 48px) clamp(64px, 8vw, 120px);
 }
 
+.service-top-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+}
+
+.service-lang {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--gold-bright);
+  font-size: 12px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.service-lang:hover {
+  color: var(--ink);
+}
+
 .service-breadcrumb ol {
   display: flex;
   flex-wrap: wrap;
