@@ -11,8 +11,8 @@ DOMAIN = 'https://mothandgravel.com/'
 def build(check=False):
     notes = sorted(json.loads((ROOT / 'docs/assets/notes.json').read_text()),
                    key=lambda n: int(n['id']), reverse=True)
-    # TODO(owner): the founder's real name, the city (address), the Finnish business ID
-    # (Y-tunnus, as 'vatID' or 'identifier') and a LinkedIn URL in 'sameAs' once confirmed.
+    # TODO(owner): the city (address) and Finnish business ID (Y-tunnus, as 'vatID' or
+    # 'identifier') once the Oy registration is confirmed.
     organization = {
         '@type': 'Organization', '@id': DOMAIN + '#studio',
         'name': 'Moth & Gravel', 'url': DOMAIN,
@@ -21,14 +21,18 @@ def build(check=False):
         'image': DOMAIN + 'assets/social-cover.png',
         'email': 'hello@mothandgravel.com',
         'contactPoint': {'@type': 'ContactPoint', 'contactType': 'new enquiries',
-                         'email': 'hello@mothandgravel.com', 'availableLanguage': ['en'],
+                         'email': 'hello@mothandgravel.com', 'availableLanguage': ['en', 'fi'],
                          'url': DOMAIN + '#contact'},
-        'knowsAbout': ['AI & systems architecture', 'Agentic engineering', 'Cloud platforms',
-                       'Mobile applications', 'Hardware capture', 'Deterministic replay',
-                       'Embedded tooling', 'Interface design', 'Connected devices', 'Telemetry'],
+        'knowsAbout': ['Software & systems architecture', 'Cloud platforms',
+                       'Distributed systems', 'Full-stack & mobile applications',
+                       'Hardware capture', 'Deterministic replay',
+                       'Interface design', 'Connected devices', 'Telemetry'],
         'location': {'@type': 'Place', 'name': 'Finland'},
-        'founder': {'@type': 'Person', 'name': 'Perttu Sliden', 'alternateName': 'slideep'},
-        'sameAs': ['https://github.com/mothandgravel'],
+        'founder': {'@type': 'Person', '@id': DOMAIN + '#founder', 'name': 'Perttu Sliden',
+                    'alternateName': 'slideep', 'jobTitle': 'Software & Systems Architect',
+                    'url': DOMAIN + 'services/',
+                    'sameAs': ['https://fi.linkedin.com/in/perttusliden']},
+        'sameAs': ['https://github.com/mothandgravel', 'https://www.youtube.com/@mothandgravel'],
     }
     website = {'@type': 'WebSite', '@id': DOMAIN + '#website', 'url': DOMAIN,
                'name': 'Moth & Gravel', 'inLanguage': 'en',
@@ -47,7 +51,7 @@ def build(check=False):
              (ROOT / 'docs/kajo/learn/same-rule-rust-guest/index.html', kajo + 'learn/same-rule-rust-guest/', 'Run the same rule as a Rust guest', None),
              (ROOT / 'docs/kajo/learn/rust-source-to-kaf1/index.html', kajo + 'learn/rust-source-to-kaf1/', 'From Rust Source to KAF1', None),
              (ROOT / 'docs/live-bench/index.html', DOMAIN + 'live-bench/', 'Live Bench | Moth & Gravel', None),
-             (ROOT / 'docs/services/index.html', services, 'AI & Systems Architecture | Moth & Gravel', None),
+             (ROOT / 'docs/services/index.html', services, 'Software & Systems Architecture | Moth & Gravel', None),
              (ROOT / 'docs/services/telemetry-interface-design/index.html', telemetry_service,
               'Operator Interface & Telemetry Dashboard Design | Moth & Gravel', None),
              (ROOT / 'docs/specimens/index.html', DOMAIN + 'specimens/', 'Specimens — Moth & Gravel', None),
@@ -151,7 +155,38 @@ def build(check=False):
                 crumbs.append(('Shape a brief', url))
             elif url.startswith(services):
                 crumbs.append(('Services', services))
-                if url == telemetry_service:
+                if url == services:
+                    service = {
+                        '@type': 'Service', '@id': services + '#service', 'url': services,
+                        'name': 'Software & Systems Architecture',
+                        'serviceType': 'Software & Systems Architecture',
+                        'description': 'Failure reviews, cloud and backend architecture (.NET, Python, TypeScript/React, Flutter, Google Cloud, Azure), and connected-device telemetry interfaces.',
+                        'provider': {'@id': organization['@id']},
+                        'areaServed': [
+                            {'@type': 'Country', 'name': 'Finland'},
+                            {'@type': 'Place', 'name': 'Europe'},
+                        ],
+                        'availableLanguage': ['en', 'fi'],
+                        'hasOfferCatalog': {
+                            '@type': 'OfferCatalog',
+                            'name': 'Architecture Engagements',
+                            'itemListElement': [
+                                {'@type': 'Offer', 'itemOffered': {
+                                    '@type': 'Service',
+                                    'name': 'Investigate one failure (1–2 week fixed-scope review)',
+                                    'url': services + '#first-engagement',
+                                }},
+                                {'@type': 'Offer', 'itemOffered': {
+                                    '@type': 'Service',
+                                    'name': 'Bring an architect into your team (B2B)',
+                                    'url': services + '#join-team',
+                                }},
+                            ],
+                        },
+                    }
+                    page['mainEntity'] = {'@id': service['@id']}
+                    graph.append(service)
+                elif url == telemetry_service:
                     name = 'Operator interface and telemetry dashboard design'
                     crumbs.append((name, url))
                     service = {'@type': 'Service', '@id': url + '#service', 'url': url, 'name': name,

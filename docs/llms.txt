@@ -1,0 +1,19 @@
+# Moth & Gravel
+
+> Independent software and systems architecture studio in Finland, founded by Perttu Sliden (26+ years across .NET, TypeScript/React, Google Cloud, Azure, Flutter, and industrial connected systems).
+
+## Canonical Pages
+
+- [Studio Home](https://mothandgravel.com/): Kajo Lab, interactive specimens, field notes, and studio ethos.
+- [Services — Software & Systems Architecture](https://mothandgravel.com/services/): 1–2 week Failure Reviews and B2B Architect-in-Your-Team engagements (English & Finnish, remote first / Helsinki region by arrangement).
+- [Operator Interface & Telemetry Dashboard Design](https://mothandgravel.com/services/telemetry-interface-design/): Dedicated telemetry and operator-interface architecture practice.
+- [Kajo Lab](https://mothandgravel.com/kajo/): Offline hardware capture, 3D circuit workbench, and deterministic rule-replay instrument (Windows preview in preparation).
+- [Interactive Specimens](https://mothandgravel.com/specimens/): Working browser specimens including Field Power, Coastal Watch, and Maintenance Acceptance.
+- [Field Notes](https://mothandgravel.com/notes/): Written and audio notes on freshness, observability, recovery, and craft.
+
+## Profiles & Contact
+
+- Email: hello@mothandgravel.com
+- LinkedIn: https://fi.linkedin.com/in/perttusliden
+- GitHub: https://github.com/mothandgravel
+- YouTube: https://www.youtube.com/@mothandgravel
