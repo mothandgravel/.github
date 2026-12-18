@@ -14,6 +14,7 @@
   ],
   "studio": [
     {"label":"The studio","href":"/#studio"},
-    {"label":"Live Bench","href":"/live-bench/"}
+    {"label":"Live Bench","href":"/live-bench/"},
+    {"label":"Editions","href":"/editions/"}
   ]
 }

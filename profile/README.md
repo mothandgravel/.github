@@ -51,4 +51,4 @@ Notes from the workbench on freshness, interface behavior, systems under load, a
 
 [Email hello@mothandgravel.com](mailto:hello@mothandgravel.com) or [draft a brief](https://mothandgravel.com/questions/) you can keep or send. If you have a GitHub account, you can also [open a public issue](https://github.com/mothandgravel/.github/issues/new?template=signal.yml). Use email for private details.
 
-[Website](https://mothandgravel.com/) · [LinkedIn](https://fi.linkedin.com/in/perttusliden) · [YouTube (@mothandgravel)](https://www.youtube.com/@mothandgravel) · [Website source](https://github.com/mothandgravel/.github/tree/main/docs) · [Brand marks and materials](https://github.com/mothandgravel/.github/tree/main/profile/assets)
+[Website](https://mothandgravel.com/) · [LinkedIn](https://fi.linkedin.com/in/perttusliden) · [YouTube (@mothandgravel)](https://www.youtube.com/@mothandgravel) · [Studio Editions & Brand Assets](https://mothandgravel.com/editions/) · [Website source](https://github.com/mothandgravel/.github/tree/main/docs) · [Brand marks and materials](https://github.com/mothandgravel/.github/tree/main/profile/assets)

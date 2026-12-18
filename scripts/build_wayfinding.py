@@ -160,7 +160,7 @@ def build(check=False):
         else:
             text = slot(old, 'shared-header', header(page, nav), lambda s, b: re.sub(r'<header\b[^>]*class="site-header[^\"]*".*?</header>', lambda _: b, s, count=1, flags=re.S))
             assert '<!-- shared-header:start -->' in text, f'Missing masthead: {page}'
-            footer_items = [*nav['routes'][:3], {'label':'Investigations','href':'/investigations/'}, nav['services'], nav['routes'][3]]
+            footer_items = [*nav['routes'][:3], {'label':'Investigations','href':'/investigations/'}, nav['services'], {'label':'Editions','href':'/editions/'}, nav['routes'][3]]
             footer = '<nav class="shared-footer-nav shell" aria-label="Explore the studio">' + ''.join(link(x, page) for x in footer_items) + '</nav>'
             text = slot(text, 'shared-footer', footer, lambda s, b: s.replace('</footer>', b + '\n</footer>'))
             assert '<!-- shared-footer:start -->' in text, f'Missing footer: {page}'

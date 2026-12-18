@@ -52,6 +52,7 @@ def build(check=False):
              (ROOT / 'docs/kajo/learn/same-rule-rust-guest/index.html', kajo + 'learn/same-rule-rust-guest/', 'Run the same rule as a Rust guest', None),
              (ROOT / 'docs/kajo/learn/rust-source-to-kaf1/index.html', kajo + 'learn/rust-source-to-kaf1/', 'From Rust Source to KAF1', None),
              (ROOT / 'docs/live-bench/index.html', DOMAIN + 'live-bench/', 'Live Bench | Moth & Gravel', None),
+             (ROOT / 'docs/editions/index.html', DOMAIN + 'editions/', 'Studio Editions & Brand Assets | Moth & Gravel', None),
              (ROOT / 'docs/services/index.html', services, 'Software & Systems Architecture | Moth & Gravel', None),
              (ROOT / 'docs/services/fi/index.html', services_fi, 'Ohjelmisto- ja järjestelmäarkkitehtuuri | Moth & Gravel', None),
              (ROOT / 'docs/services/telemetry-interface-design/index.html', telemetry_service,
@@ -85,7 +86,7 @@ def build(check=False):
              (ROOT / 'docs/workbench/playground/index.html', DOMAIN + 'workbench/playground/', 'The playground', None)]
     pages += [(ROOT / 'docs/notes' / n['slug'], DOMAIN + 'notes/' + n['slug'], n['title'], n) for n in notes]
     for path, url, title, note in pages:
-        page = {'@type': 'CollectionPage' if url.endswith(('notes/', 'specimens/')) else 'WebPage',
+        page = {'@type': 'CollectionPage' if url.endswith(('notes/', 'specimens/', 'editions/')) else 'WebPage',
                 '@id': url + '#page', 'url': url, 'name': title, 'inLanguage': 'fi' if url.endswith('/fi/') else 'en',
                 'isPartOf': {'@id': website['@id']}}
         graph = [organization, website, page]
@@ -153,6 +154,17 @@ def build(check=False):
                     crumbs.append((title, url))
             elif url.endswith('live-bench/'):
                 crumbs.append(('Live Bench', url))
+            elif url.endswith('editions/'):
+                crumbs.append(('Editions & brand assets', url))
+                work = {
+                    '@type': 'CreativeWork', '@id': url + '#collection', 'url': url,
+                    'name': 'Moth & Gravel Studio Editions & Brand Assets',
+                    'description': 'Physical identity concept studies and official vector marks, colour palette, and typography for Moth & Gravel. Concept studies only; not for sale.',
+                    'creator': {'@id': organization['@id']},
+                    'publisher': {'@id': organization['@id']},
+                }
+                page['mainEntity'] = {'@id': work['@id']}
+                graph.append(work)
             elif url.endswith('questions/'):
                 crumbs.append(('Shape a brief', url))
             elif url.startswith(services):

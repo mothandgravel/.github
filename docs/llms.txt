@@ -11,6 +11,7 @@
 - [Kajo Lab](https://mothandgravel.com/kajo/): Offline hardware capture, 3D circuit workbench, and deterministic rule-replay instrument (Windows preview in preparation).
 - [Interactive Specimens](https://mothandgravel.com/specimens/): Working browser specimens including Field Power, Coastal Watch, and Maintenance Acceptance.
 - [Field Notes](https://mothandgravel.com/notes/): Written and audio notes on freshness, observability, recovery, and craft.
+- [Studio Editions & Brand Assets](https://mothandgravel.com/editions/): Physical identity concept studies (not for sale) and official downloadable SVG brand marks, colour palette, and typography.
 
 ## Profiles & Contact
 
